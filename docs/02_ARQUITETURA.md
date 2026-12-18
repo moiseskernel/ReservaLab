@@ -1,0 +1,11 @@
+# 02 | Arquitetura e tecnologia
+## Stack aprovada
+Python, Django, Django Templates, HTML/CSS/JavaScript, Tailwind CSS, MySQL, MySQL Workbench; FullCalendar (agenda), Chart.js (gráfico), ReportLab (PDF), Lucide Icons, Django TestCase. Git/GitHub, branches por funcionalidade. Codex desktop local; VS Code opcional.
+## Organização proposta
+Monólito modular: config/, usuarios/, disciplinas/ (ou dentro de usuarios), laboratorios/, reservas/, dashboard/, notificacoes/, relatorios/, templates/, static/, docs/. Definir nomes e estrutura antes das primeiras migrations. Modelo de usuário personalizado desde o início, baseado em autenticação Django. ORM e migrations; serviços de domínio para regras compartilhadas, forms/views com validações, templates reutilizáveis e JS progressivo. Evitar duplicar lógica entre interface e servidor.
+## Persistência e consistência
+MySQL com InnoDB, utf8mb4, transações atômicas, chaves estrangeiras e índices. Ocupação única por (laboratório, data, hora inicial); tabela auxiliar apenas para ocupações ativas, separada do histórico. Serializar concorrência do mesmo professor para validar máximo de dois labs usando bloqueio de linha estável e ordem consistente de aquisição; proteger alterações, bloqueio, aprovação e contraproposta em uma transação. Tratar IntegrityError com mensagem clara. Revalidar disponibilidade no envio e confirmação.
+## Segurança e ambiente
+Use hash de senha Django, sessões, CSRF, proteção de rotas, checagem de proprietário, validações servidor, escape de conteúdo, ORM parametrizado. Controle de login por papel e status; não confie em campos do navegador. Redefinição segura via token temporário de uso único, nunca divulgar senha. Segredos em .env fora do Git. Credenciais MySQL dedicadas de privilégio mínimo, banco separado e banco de teste isolado; não tocar em bases existentes. Fuso America/Fortaleza, timestamps consistentes com timezone.
+## Automação de estados
+Django não atualiza registros só pela passagem do tempo. Implementar serviço idempotente de expiração/conclusão, comando de gerenciamento e mecanismo local documentado; garantir que consultas e mutações relevantes reconciliem estados vencidos antes de agir. Escolher estratégia local sem adicionar serviços desnecessários, evitar notificações duplicadas.

@@ -1,0 +1,8 @@
+# 06 | Identidade visual
+Institucional moderno + minimalista premium. Somente identidade institucional IFPI, nome ReservaLab em texto, sem logo independente. Usar marca institucional somente com ativo autorizado ou identificação textual; não inventar marca oficial. Inter, botões e cartões com arredondamento moderado, sombras leves, transições suaves rápidas e discretas. Claro padrão; modo escuro alternável e persistente no perfil. Menu lateral recolhível, responsivo PC/tablet/celular.
+## Paleta aprovada
+#166534 verde principal; #22C55E verde secundário; #F8FAFC fundo; #E2E8F0 divisórias; #172B22 texto/contraste. Branco nas superfícies. Modo escuro com superfícies e texto contrastantes; valores específicos propostos #111714/#1C2620, ajustar conforme acessibilidade.
+## Agenda
+Cores suaves com ícone e texto: disponível verde #16A34A (+); aprovado azul #2563EB (check); pendente amarelo #CA8A04 (relógio); bloqueado vermelho #DC2626 (cadeado). Legenda compacta sempre à vista. Estados não dependem só da cor. Células clicáveis e detalhes via modal; horários passados não reserváveis.
+## Usabilidade
+Revelação progressiva, uma ação principal por contexto, sem excesso de gráficos, cards, textos ou badges. Controle de foco e teclado, escape/fechar modal, contraste adequado, labels nos campos e mensagens junto aos erros. Mensagens de sucesso e erro CENTRALIZADAS na tela (decisão final substitui toast de canto); discretas, sem impedir uso desnecessariamente. Confirmação separada para operações importantes. Responsivo sem cortes; agenda pode usar scroll horizontal acessível quando necessário.

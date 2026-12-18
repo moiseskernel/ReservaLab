@@ -1,0 +1,10 @@
+# 03 | Usuários, contas e permissões
+## Professor
+- Consultar disponibilidade e laboratórios, ver detalhes de reservas de outros professores autenticados (sem dados privados como e-mail).
+- Solicitar, editar e cancelar próprias reservas, consultar histórico, dashboard pessoal, relatórios PDF próprios e notificações próprias.
+- Editar perfil (nome/e-mail conforme validações; identidade/disciplinas não podem ser adulteradas), alterar senha e solicitar inclusão/alteração de disciplinas sujeita à coordenação.
+## Coordenador
+Um único coordenador ativo, conta previamente provisionada, sem cadastro público, papel verificado no servidor; acumula todas as permissões de professor em uma única conta. Reservas próprias automaticamente aprovadas respeitando disponibilidade e regras. Pode aprovar individualmente/em massa/parcialmente, recusar motivadamente, editar/cancelar reservas de terceiros, cadastrar/editar/desativar laboratórios, bloquear/desbloquear horários com motivo, listar e gerenciar professores, aprovar/recusar cadastros, desativar contas, cadastrar/gerenciar disciplinas e vínculos, gerenciar períodos/configurações, dashboard e relatórios gerais.
+## Cadastro e recuperação
+Nome completo, usuário único, e-mail institucional, senha e confirmação, uma ou mais disciplinas selecionadas do catálogo administrado. Validação de e-mail institucional (domínio a confirmar). Status de conta: pendente, ativa, recusada, desativada; somente ativa acessa funcionalidades internas. Coordenador avalia cadastro e cada disciplina separadamente; motivo obrigatório na recusa de cadastro. Somente vínculos aprovados podem ser usados em reservas. Vínculos pendentes/aprovados/recusados preservados. Recomendação: ativar professor somente com ao menos uma disciplina válida; confirmar antes de impor se necessário.
+Recuperação via solicitação ao coordenador: autorização de redefinição, nunca revelar senha original; token seguro, expiração e invalidação. Professor desativado perde acesso, mas conta e histórico permanecem. Não implementar registro administrativo geral; manter estados, motivos, datas e dados indispensáveis à operação e histórico.
