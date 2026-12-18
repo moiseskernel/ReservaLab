@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Olá, {{ user.get_short_name }}!</h1>
+{% if user.coordenador %}<p>{{ ativos }} professores ativos</p><a class="link" href="{% url 'cadastros' %}">Cadastros pendentes ({{ cadastros }})</a>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="painel max-w-2xl mx-auto">
+  <a class="link mb-5" href="{% url voltar %}"><i data-lucide="arrow-left"></i>Voltar</a>
+  <h1>{{ titulo }}</h1><p>{{ subtitulo }}</p>
+  <form method="post" class="campos" {% if confirmacao %}data-confirmar="{{ confirmacao }}"{% endif %}>
+    {% csrf_token %}{{ form.as_div }}<button class="primario">{{ acao }}</button>
+  </form>
+</section>
+{% endblock %}

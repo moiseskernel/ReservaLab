@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo|default:"Acesso" }} · ReservaLab</title>
+  <link rel="stylesheet" href="{% static 'gerado/app.css' %}">
+  <script defer src="{% static 'gerado/lucide.js' %}"></script>
+  <script defer src="{% static 'interface.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+{% if messages %}<div class="avisos" role="status">{% for mensagem in messages %}<p>{{ mensagem }}</p>{% endfor %}</div>{% endif %}
+{% block pagina %}
+<a class="sr-only focus:not-sr-only" href="#conteudo">Ir ao conteúdo</a>
+<div class="estrutura">
+  <aside id="lateral">
+    <div class="flex items-center justify-between">
+      <a class="marca" href="{% url 'inicio' %}">ReservaLab</a>
+      <button class="icone pequeno" type="button" aria-label="Fechar menu" data-menu><i data-lucide="x"></i></button>
+    </div>
+    <small>IFPI · Campus Angical</small>
+    <nav aria-label="Principal">
+      <a href="{% url 'inicio' %}"><i data-lucide="layout-dashboard"></i>Início</a>
+      {% url 'agenda' as agenda %}{% if agenda %}<a href="{{ agenda }}"><i data-lucide="calendar-days"></i>Agenda</a>{% endif %}
+      {% url 'laboratorios' as labs %}{% if labs %}<a href="{{ labs }}"><i data-lucide="monitor"></i>Laboratórios</a>{% endif %}
+      {% if user.coordenador %}
+      <span class="rotulo">Coordenação</span>
+      <a href="{% url 'cadastros' %}"><i data-lucide="user-check"></i>Cadastros</a>
+      <a href="{% url 'disciplinas' %}"><i data-lucide="book-open"></i>Disciplinas</a>
+      {% endif %}
+    </nav>
+    <form method="post" action="{% url 'sair' %}" class="mt-auto">{% csrf_token %}
+      <button class="link"><i data-lucide="log-out"></i>Sair da conta</button>
+    </form>
+  </aside>
+  <div class="cortina" data-menu></div>
+  <div class="min-w-0">
+    <header>
+      <button class="icone" aria-label="Alternar menu" aria-controls="lateral" data-menu><i data-lucide="menu"></i></button>
+      <strong>{{ titulo }}</strong>
+      <button class="icone ml-auto" aria-label="Alternar tema" data-tema><i data-lucide="moon"></i></button>
+      <span class="text-right hidden sm:block"><b>{{ user.nome_completo }}</b><small>{{ user.get_perfil_display }}</small></span>
+      <span class="avatar">{{ user.iniciais }}</span>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      {% block conteudo %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+<dialog id="confirmar" aria-labelledby="pergunta">
+  <h2 id="pergunta"></h2>
+  <form method="dialog" class="acoes mt-6"><button class="secundario" autofocus>Voltar</button><button value="sim" class="primario">Confirmar</button></form>
+</dialog>
+</body>
+</html>

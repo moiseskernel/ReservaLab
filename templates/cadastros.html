@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Cadastros pendentes</h1>
+<section class="painel mt-6">
+{% for pessoa in pessoas %}
+  <a class="linha" href="{% url 'analisar' pessoa.pk %}"><span><b>{{ pessoa.nome_completo }}</b><small>{{ pessoa.email }}</small></span><span class="link">Analisar <i data-lucide="chevron-right"></i></span></a>
+{% empty %}<p>Nenhum cadastro aguardando análise.</p>{% endfor %}
+</section>
+{% endblock %}

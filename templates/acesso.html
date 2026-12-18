@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load static %}
+{% block pagina %}
+<main class="acesso">
+  <section class="apresentacao">
+    <div class="flex items-center justify-between gap-4 flex-wrap">
+      <strong class="marca">ReservaLab</strong><span>IFPI · Campus Angical</span>
+    </div>
+    <div class="chamada">
+      <div class="rotulo">Laboratórios de informática</div>
+      <h1>Planeje suas aulas <br>com <em>clareza.</em></h1>
+      <p>Consulte os horários da semana, conheça os recursos de cada laboratório e veja quais espaços estão livres para a sua turma.</p>
+    </div>
+    <img src="{% static 'sala.svg' %}" alt="" width="600" height="218">
+    <span class="legenda-campus">Instituto Federal do Piauí · Projeto acadêmico</span>
+  </section>
+  <section class="entrada">
+    <button class="icone" data-tema aria-label="Alternar tema"><i data-lucide="moon"></i></button>
+    <div>
+    {% if form %}
+      <a href="{% url 'acesso' %}" class="link mb-6"><i data-lucide="arrow-left"></i>Voltar ao início</a>
+      <h2>{% if cadastro %}Cadastrar professor{% else %}{{ perfil }}{% endif %}</h2>
+      <p>{% if cadastro %}A coordenação analisará sua conta e as disciplinas selecionadas.{% else %}Informe seus dados para entrar no ReservaLab.{% endif %}</p>
+      <form method="post" class="campos">{% csrf_token %}{{ form.as_div }}
+        <button class="primario">{% if cadastro %}Solicitar cadastro{% else %}Entrar{% endif %}<i data-lucide="arrow-right"></i></button>
+      </form>
+    {% else %}
+      <h2>Boas-vindas</h2>
+      <p>Escolha seu perfil para acessar o ReservaLab.</p>
+      <a class="opcao" href="{% url 'entrar' 'professor' %}">
+        <span class="selo"><i data-lucide="graduation-cap"></i></span>
+        <span><b>Professor</b><small>Consulte a agenda e os laboratórios</small></span><i data-lucide="arrow-right"></i>
+      </a>
+      <a class="opcao" href="{% url 'entrar' 'coordenador' %}">
+        <span class="selo"><i data-lucide="shield-check"></i></span>
+        <span><b>Coordenador</b><small>Gerencie acessos e laboratórios</small></span><i data-lucide="arrow-right"></i>
+      </a>
+      <div class="rodape">Primeiro acesso? <a class="link" href="{% url 'cadastro' %}">Cadastrar professor</a></div>
+    {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

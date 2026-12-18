@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Disciplinas</h1>
+<div class="grid lg:grid-cols-2 gap-6 mt-6 items-start">
+  <section class="painel"><h2>Catálogo ativo</h2>{% for item in disciplinas %}<div class="linha">{{ item.nome }}<small>{{ item.codigo }}</small></div>{% empty %}<p>Catálogo vazio.</p>{% endfor %}</section>
+  <section class="painel"><h2>Nova disciplina</h2><form method="post" class="campos">{% csrf_token %}{{ form.as_div }}<button class="primario">Cadastrar disciplina</button></form></section>
+</div>
+{% endblock %}

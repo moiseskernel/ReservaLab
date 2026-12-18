@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 218" fill="none" stroke="#b0f7cb" stroke-linejoin="round" stroke-width="1.6">
+  <defs>
+    <g id="posto">
+      <path fill="#146330" d="M0 121 99 71l123 61-100 51z"/>
+      <path d="M0 121v8l122 62 100-51v-8m-100 51v8M9 134v53m104 0v31m99-73v42"/>
+      <path fill="#16733c" d="m75 104 48 24 21-11-48-24z"/>
+      <path fill="#156035" d="M103 83v22l14 7V90"/>
+      <path fill="#1a8048" d="M52 5 169 63v69L52 74z"/>
+      <path d="m52 5 8-4 117 58v69l-8 4m0-69 8-4M53 62l116 58"/>
+      <path stroke="#70e89b" stroke-width="3" d="m68 26 26 13m-26-4 52 26m-52-16 17 8m6 3 21 11"/>
+      <path d="m44 121 56 28 20-10-56-28zm70 31 14 7 13-7-14-6z"/>
+    </g>
+  </defs>
+  <path opacity=".25" d="M0 201 402 0M130 218 566 0M271 218 600 53M0 57l322 161M53 0l436 218M190 0l410 205M346 0l254 127"/>
+  <use href="#posto" x="342" y="12" opacity=".5"/>
+  <use href="#posto" x="183" y="36" opacity=".78"/>
+  <use href="#posto" x="22" y="13"/>
+</svg>
