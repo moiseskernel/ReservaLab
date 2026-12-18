@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="flex flex-wrap items-center justify-between gap-4">
+  <h1>Laboratórios ativos</h1>
+  {% if user.coordenador %}<a class="primario" href="{% url 'novo_lab' %}"><i data-lucide="plus"></i>Novo laboratório</a>{% endif %}
+</div>
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-7">
+{% for lab in laboratorios %}
+  <article class="painel">
+    <div class="flex items-center justify-between mb-5"><span class="selo"><i data-lucide="monitor"></i></span><b class="rotulo">{{ lab.codigo }}</b></div>
+    <h2>{{ lab.nome }}</h2>
+    <p class="mt-1">{{ lab.localizacao }}</p>
+    <div class="linha"><span class="flex gap-2"><i data-lucide="users"></i>{{ lab.capacidade }} lugares</span><span class="flex gap-2"><i data-lucide="monitor"></i>{{ lab.quantidade_computadores }} PCs</span></div>
+    <details><summary class="cursor-pointer font-semibold">Detalhes e recursos</summary>
+      <p class="mt-3">{{ lab.descricao }}</p><p class="mt-2">{{ lab.recursos }}</p>
+    </details>
+    <div class="acoes mt-6">
+      {% url 'agenda' as agenda %}{% if agenda %}<a class="secundario" href="{{ agenda }}?laboratorio={{ lab.pk }}">Ver agenda</a>{% endif %}
+      {% if user.coordenador %}
+        <a class="link" href="{% url 'editar_lab' lab.pk %}">Editar</a>
+        <form method="post" action="{% url 'desativar_lab' lab.pk %}" data-confirmar="Desativar {{ lab.codigo }} e retirá-lo da lista de ativos? O histórico será mantido.">
+          {% csrf_token %}<button class="link" style="color:var(--alerta)">Desativar</button>
+        </form>
+      {% endif %}
+    </div>
+  </article>
+{% empty %}<p>Nenhum laboratório ativo no momento.</p>{% endfor %}
+</div>
+{% endblock %}
