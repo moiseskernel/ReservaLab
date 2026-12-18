@@ -1,13 +1,7 @@
 # 13 | Progresso
-Planejamento: etapas 1–9 aprovadas. Implementação: NÃO INICIADA. Nenhum servidor, banco, teste ou script operacional criado neste pacote.
-Sprint atual: Sprint 1 aguardando início por Moisés. Próxima ação: abrir a pasta local no aplicativo Codex e enviar PROMPT_MESTRE.md quando desejar.
-## Registro a atualizar durante a implementação
-- Data e Sprint:
-- Branch/commit:
-- Itens do backlog concluídos (com evidências):
-- Em andamento:
-- Pendentes:
-- Comandos/testes e resultados reais:
-- Impedimentos/decisões pendentes:
-- Próximo passo exato:
-- Aprovação da Sprint: não concedida até agora.
+
+## 18/12/2026 · Sprint 1 em andamento
+- Leitura integral do planejamento aprovado e inspeção do Windows. Sem código nem Git prévio. Base original b89217c, branch base/ambiente. Aprovação da Sprint ainda não concedida.
+- Git 2.56, Node 24, pnpm 11, MySQL 8.0.46. Serviço MySQL80 existente preservado. Ao consultar versão pelo alias do Windows, o gerenciador do Python se atualizou e instalou automaticamente o Python 3.15.3. Ambiente do projeto separado.
+- PB01 em preparação. Próximo passo é validar dependências e instância MySQL isolada. Domínio, turnos e regra de ativação após análise de disciplinas continuam em discussão conforme 14. Nenhum teste da aplicação executado ainda.
+- PB01 • Django 5.2.20, Python 3.13.18 em .venv e frontend fixados. pnpm.cmd run build executado com êxito. Conexão confirmada em 127.0.0.1 porta 33316, InnoDB em .local/mysql após reiniciar somente o processo isolado fora do sandbox. Segredos ignorados. Segue PB02.
