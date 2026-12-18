@@ -1,5 +1,29 @@
 {% extends "base.html" %}
 {% block conteudo %}
-<h1>Olá, {{ user.get_short_name }}!</h1>
-{% if user.coordenador %}<p>{{ ativos }} professores ativos</p><a class="link" href="{% url 'cadastros' %}">Cadastros pendentes ({{ cadastros }})</a>{% endif %}
+<div class="flex justify-between items-center flex-wrap gap-5">
+  <div><h1>Olá, {{ user.get_short_name }}!</h1><p class="mt-1">{{ hoje|date:"l, j \d\e F \d\e Y"|capfirst }}</p></div>
+  <a class="primario" href="{% url 'agenda' %}"><i data-lucide="calendar-days"></i>Consultar agenda</a>
+</div>
+<section aria-label="Indicadores" class="indicadores grid gap-4 my-7 sm:grid-cols-2 {% if user.coordenador %}xl:grid-cols-4{% else %}lg:grid-cols-3{% endif %}">
+  {% if user.coordenador %}
+    <div class="painel"><p><i data-lucide="clock-3"></i>Reservas pendentes</p><strong>{{ pendentes }}</strong><small>{{ pedidos }} solicitaç{{ pedidos|pluralize:"ão,ões" }}</small></div>
+    <div class="painel"><p><i data-lucide="calendar-check"></i>Reservas hoje</p><strong>{{ diarias }}</strong><small>Blocos autorizados</small></div>
+    <div class="painel"><p><i data-lucide="users"></i>Professores ativos</p><strong>{{ ativos }}</strong><a class="link" href="{% url 'cadastros' %}">Cadastros pendentes ({{ cadastros }})</a></div>
+  {% else %}
+    <div class="painel"><p><i data-lucide="calendar-check"></i>Próximas reservas</p><strong>{{ futuras }}</strong></div>
+    <div class="painel"><p><i data-lucide="clock-3"></i>Aguardando aprovação</p><strong>{{ pendentes }}</strong></div>
+  {% endif %}
+  <a class="painel" href="{% url 'laboratorios' %}"><p><i data-lucide="monitor"></i>Laboratórios ativos</p><strong>{{ laboratorios }}</strong><span class="link">Ver laboratórios <i data-lucide="arrow-right"></i></span></a>
+</section>
+{% if not user.coordenador or proxima %}
+<section class="painel"><h2>Próxima reserva</h2>
+{% if proxima %}
+  <div class="linha">
+    <div><b>{{ proxima.solicitacao.disciplina.nome }}</b><p>{{ proxima.laboratorio }} · {{ proxima.solicitacao.turma }}</p></div>
+    <b>{{ proxima.data|date:"d/m/Y" }} · {{ proxima.hora_inicio|time:"H:i" }} – {{ proxima.hora_fim|time:"H:i" }}</b>
+    <a class="secundario" href="{% url 'agenda' %}?laboratorio={{ proxima.laboratorio_id }}&amp;data={{ proxima.data|date:'Y-m-d' }}&amp;hora={{ proxima.hora_inicio|time:'H' }}">Ver detalhes</a>
+  </div>
+{% else %}<p class="mt-4">Você ainda não tem reservas futuras aprovadas.</p>{% endif %}
+</section>
+{% endif %}
 {% endblock %}

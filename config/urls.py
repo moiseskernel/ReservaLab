@@ -2,9 +2,11 @@ from django.urls import path
 
 from dashboard.views import inicio
 from laboratorios import views as labs
+from reservas.views import agenda
 from usuarios import views as contas
 
 urlpatterns = [
+    path("agenda/", agenda, name="agenda"),
     path("", contas.acesso, name="acesso"),
     path("inicio/", inicio, name="inicio"),
     path("entrar/<str:perfil>/", contas.acesso, name="entrar"),

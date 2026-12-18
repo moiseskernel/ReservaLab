@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load static %}
+{% block scripts %}{% if calendario %}
+<script defer src="{% static 'gerado/calendario.js' %}"></script>
+<script defer src="{% static 'agenda.js' %}"></script>
+{% endif %}{% endblock %}
+{% block conteudo %}
+<h1>Agenda semanal</h1>
+{% if filtros %}
+<form method="get" class="filtros my-5">
+  {{ filtros.as_div }}<button class="primario"><i data-lucide="list-filter"></i>Filtrar</button>
+</form>
+{% if calendario %}
+<section class="painel semana">
+  <div class="flex justify-between flex-wrap items-center gap-2">
+    <h2>{{ segunda|date:"d M" }} – {{ sabado|date:"d M Y" }}</h2>
+    <div class="acoes">
+      <a class="icone" href="?{{ anterior }}" aria-label="Semana anterior"><i data-lucide="chevron-left"></i></a>
+      <a class="secundario" href="?{{ hoje }}">Hoje</a>
+      <a class="icone" href="?{{ proxima }}" aria-label="Próxima semana"><i data-lucide="chevron-right"></i></a>
+    </div>
+  </div>
+  <div class="legenda" aria-label="Legenda">
+    <span class="disponivel"><i data-lucide="plus"></i>Disponível</span>
+    <span class="aprovado"><i data-lucide="check"></i>Aprovado</span>
+    <span class="pendente"><i data-lucide="clock-3"></i>Pendente</span>
+    <span class="bloqueado"><i data-lucide="lock-keyhole"></i>Bloqueado</span>
+  </div>
+  <div id="agenda" role="region" tabindex="0" aria-label="Agenda de {{ calendario.laboratorio }}. Role para consultar a semana."></div>
+  <noscript>Ative o JavaScript para consultar o calendário interativo.</noscript>
+</section>
+{{ calendario|json_script:"dados" }}
+<dialog id="detalhe" aria-labelledby="estado">
+  <div class="flex justify-between items-center mb-4">
+    <h2 id="estado"></h2>
+    <form method="dialog"><button class="icone" aria-label="Fechar" autofocus><i data-lucide="x"></i></button></form>
+  </div>
+  <b>{{ calendario.laboratorio }}</b><p id="horario"></p>
+  <dl class="mt-5"></dl>
+</dialog>
+{% else %}<a class="link" href="{% url 'agenda' %}">Limpar filtros</a>{% endif %}
+{% else %}<p class="mt-6">Nenhum laboratório ativo para consulta.</p>{% endif %}
+{% endblock %}
