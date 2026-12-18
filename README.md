@@ -1,6 +1,6 @@
 # ReservaLab · IFPI Campus Angical
 
-Protótipo acadêmico local. Sprint 1 em revisão. A versão de planejamento original está no commit b89217c. Não utilize dados reais, não publique na rede e não compartilhe .env nem .local.
+Protótipo acadêmico local. Sprint 1 aprovada por Moisés. Sprint 2 em planejamento. A versão de planejamento original está no commit b89217c. Não utilize dados reais, não publique na rede e não compartilhe .env nem .local.
 
 ## Abrir nesta máquina
 
@@ -85,7 +85,7 @@ pnpm.cmd run build
 - config configura Django e rotas. usuarios concentra autenticação, análise de cadastro e disciplinas. laboratorios trata o catálogo. reservas armazena blocos e monta a agenda. dashboard agrega os indicadores disponíveis.
 - templates e static contêm a interface. frontend compila e copia dependências locais. O ambiente, os dados, as capturas e os arquivos gerados ficam fora do Git.
 - [Planejamento](PROMPT_MESTRE.md), [escopo](docs/01_ESCOPO.md), [Sprint 1](docs/09_SPRINT_1.md), [critérios](docs/11_TESTES_BDD.md), [progresso](docs/13_PROGRESSO.md), [decisões abertas](docs/14_DECISOES_PENDENTES.md) e [modelo de dados do incremento](docs/15_DADOS_SPRINT_1.md).
-- Equipe acadêmica informada no planejamento inicial em [08](docs/08_PRODUCT_BACKLOG.md). Revisão dos desenvolvedores e aprovação de Moisés pendentes. Não iniciar a Sprint 2 sem autorização expressa.
+- Equipe acadêmica informada no planejamento inicial em [08](docs/08_PRODUCT_BACKLOG.md). A implementação da Sprint 2 aguarda o sinal de início de Moisés.
 
 ## Encerramento manual da sessão preparada pelo Codex
 

@@ -25,3 +25,43 @@
 ## Pausa após o primeiro acesso
 
 Moisés confirmou que o acesso funcionou. A consulta ao MySQL local confirmou que coord.demo e prof.demo estão ativas e com senha definida. Não é preciso refazer a configuração de senhas. A criação de reservas pelo professor e a aprovação pelo coordenador continuam previstas para a Sprint 2. Ao retomar, conferir o Git e este registro, verificar se os servidores locais estão em execução e aguardar aprovação expressa da Sprint 1 e autorização para iniciar a Sprint 2.
+
+## Sprint 1 aprovada por Moisés · preparação da Sprint 2
+
+Moisés aprovou a Sprint 1 após o retorno de Augusto. Referência de código em sprint/1-revisao, commit 133bf77. A solicitação atual cobre o planejamento e a distribuição das tarefas. A implementação aguarda o sinal de início de Moisés.
+
+### Divisão proposta
+
+| Etapa | Moisés · Windows | Augusto · Linux |
+|---|---|---|
+| Primeiro fluxo integrado | PB14–16 e PB21. Configurações, reservas avulsas, conflitos, dois laboratórios, decisões e aba Reservas da central. | PB25 e base do PB24. Notificações persistentes, sino, leitura e estrutura da central com abas. |
+| Gestão e acompanhamento | PB17–19, PB26 e PB32. Edição, cancelamento, bloqueios, impacto da desativação de laboratórios, histórico e estados automáticos. | PB27, PB28 e PB30. Professores, disciplinas, perfil, senha, tema e abas Cadastros, Disciplinas e Senhas. |
+| Programação e indicadores | PB23, PB20 e PB22. Períodos, feriados, recessos, recorrências e contrapropostas. | PB12, PB13 e PB29. Painéis completos, Chart.js e relatórios PDF com ReportLab. |
+| Entrega | PB35 e parte de PB34/36. Scripts e validação Windows, carga fictícia, DER e dicionário consolidados. | Parte de PB34/36. Manuais dos dois perfis, roteiro de demonstração e documentação dos módulos próprios. |
+
+Ambos respondem por PB31 e PB33 em cada entrega, incluindo revisão cruzada, acessibilidade, testes de permissões e MySQL isolado. Moisés valida as corridas de ocupação. Augusto valida o isolamento de notificações e relatórios por usuário.
+
+### Acordos propostos para trabalhar em paralelo
+
+- Moisés mantém reservas/, laboratorios/, agenda, config/settings.py e config/urls.py. Augusto mantém usuarios/, dashboard/, notificacoes/, relatorios/, estrutura da central, templates/base.html, static/interface.js e static/estilos.css. Cada autor mantém as migrações e testes do próprio aplicativo. Usar arquivos específicos por funcionalidade para estilos, telas e rotas internas.
+- Antes do primeiro PR, combinar o registro de apps e rotas, dependências de frontend e PDF, a inclusão da aba Reservas na central e os dados da notificação. Moisés integra as dependências compartilhadas e consolida docs/13. Augusto envia as evidências no PR. Combinar previamente alterações que atravessem essa divisão.
+- Para PB25, Augusto fornece o serviço de criação de notificações. Moisés o chama na transação da reserva. Definir destinatário, evento, referência ao bloco ou solicitação, link e prevenção de duplicidade. Para os painéis e PDFs, Moisés fornece consultas de disponibilidade, período e estados. Augusto usa essas consultas com filtros de acesso por papel e proprietário.
+- Primeiro teste conjunto proposto com uma solicitação de dois blocos, aprovação de um, recusa motivada do outro, liberação do horário recusado e conferência do aviso na conta do professor.
+- Após o sinal de início, alinhar uma base comum e usar uma branch por funcionalidade, com revisão pelo outro desenvolvedor antes de integrar. Sugestões iniciais moises/reservas-avulsas e augusto/notificacoes. O escopo é amplo para uma semana. Priorizar o primeiro fluxo e registrar pendências sem retirar itens do backlog.
+- Antes de fixar regras, consultar docs/14. Prioridade inicial para limites, antecedência, feriados e dias fora do período. Resolver política de desativação, edição, senha e contraproposta antes dos fluxos correspondentes.
+
+### Retorno de Augusto · proposta para integração
+
+Augusto conferiu 133bf77. A aprovação foi registrada depois, na branch local de planejamento. A equipe considera apertado concluir todo o escopo em uma semana. Prioridade proposta para a revisão conjunta é o fluxo de dois blocos descrito acima. O restante segue no backlog e deve ser avaliado pelos critérios de docs/11.
+
+1. Após autorização de início, Moisés prepara a base comum com Augusto. No primeiro PR, Augusto cria notificacoes/ e suas rotas internas. Para testar em conjunto, Moisés registra o app e inclui as rotas na mesma branch, em sequência combinada. O PR precisa funcionar de ponta a ponta antes de integrar. Repetir esse procedimento para relatorios/. Moisés mantém os manifestos, o build de Chart.js e a instalação de ReportLab. Augusto testa a geração de gráficos e PDF.
+2. Augusto inicia por PB25. Propomos notificacoes/servicos.py com criar_notificacao recebendo destinatário, evento, título, mensagem, referência interna e chave da ocorrência. Garantir unicidade por destinatário e ocorrência no MySQL. Repetir um processamento conserva o aviso inicial. Uma nova decisão legítima sobre o mesmo bloco recebe nova chave. Testar reversão da transação e leitura restrita ao destinatário. Cada módulo chama o serviço dentro de sua transação.
+3. Augusto fornece templates/central/base.html com aba_ativa e bloco conteudo_aba. Moisés fornece templates/central/reservas.html e a lógica da aba Reservas. Proposta de nomes de rotas central_reservas, central_cadastros, central_disciplinas e central_senhas. Preservar os acessos existentes. Cada view valida o papel de coordenador.
+4. Moisés mantém consultas de reservas, capacidade elegível e reconciliação de estados vencidos antes da leitura. Augusto usa essas consultas nos painéis e PDFs. Usar os campos reais da Sprint 1 e combinar as extensões antes de implementar seus consumidores. Com divisor zero, mostrar “sem capacidade disponível” conforme docs/07.
+5. Os pedidos de inclusão ou alteração de disciplinas fazem parte do escopo. Augusto conserva o histórico de pedidos separado do vínculo atual. Enquanto aguarda as consultas de reservas, pode avançar no tema persistente e na gestão de contas conforme as decisões disponíveis.
+
+Este alinhamento permanece em planejamento. A ordem sugerida e os nomes de integração são propostas técnicas. As decisões de negócio em docs/14 continuam com Moisés.
+
+### Aprovação das 18 decisões e entrega dos prompts
+
+Moisés aprovou as 18 decisões registradas em [docs/14](14_DECISOES_PENDENTES.md). As premissas anteriores ficam atualizadas por esse registro. Foram preparados os prompts independentes de [Moisés](PROMPT_SPRINT_2_MOISES.md) e [Augusto](PROMPT_SPRINT_2_AUGUSTO.md). O primeiro uso é somente para leitura e alinhamento. A implementação da Sprint 2 aguarda uma mensagem separada de início de Moisés.
