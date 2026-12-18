@@ -61,3 +61,7 @@ Augusto conferiu 133bf77. A aprovação foi registrada depois, na branch local d
 5. Os pedidos de inclusão ou alteração de disciplinas fazem parte do escopo. Augusto conserva o histórico de pedidos separado do vínculo atual. Enquanto aguarda as consultas de reservas, pode avançar no tema persistente e na gestão de contas conforme as decisões disponíveis.
 
 Este alinhamento permanece em planejamento. A ordem sugerida e os nomes de integração são propostas técnicas. As decisões de negócio em docs/14 continuam com Moisés.
+
+### Aprovação das 18 decisões e entrega dos prompts
+
+Moisés aprovou as 18 decisões registradas em [docs/14](14_DECISOES_PENDENTES.md). As premissas anteriores ficam atualizadas por esse registro. Foram preparados os prompts independentes de [Moisés](PROMPT_SPRINT_2_MOISES.md) e [Augusto](PROMPT_SPRINT_2_AUGUSTO.md). O primeiro uso é somente para leitura e alinhamento. A implementação da Sprint 2 aguarda uma mensagem separada de início de Moisés.

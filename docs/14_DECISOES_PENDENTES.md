@@ -1,15 +1,38 @@
-# 14 | Decisões ainda não especificadas e pressupostos
-Não reabrir as nove etapas aprovadas; estes pontos são detalhes operacionais que não foram fixados pelo responsável. Codex deve propor opções seguras e perguntar quando um deles bloquear implementação; não inventar dados institucionais.
-- Grafia de Níveia e Henri e definição acadêmica do PO: manter como informada, confirmar na documentação acadêmica; Scrum formal possui um Product Owner.
-- Domínio exato de e-mail institucional e ativos autorizados da marca IFPI. Usar dados fictícios, identificação textual provisória se marca não fornecida.
-- Divisão dos turnos proposta 07–12, 12–18, 18–22; aprovada separação, limites não confirmados explicitamente.
-- Valores iniciais de máximo de blocos por solicitação e antecedência máxima; coordenador configura. Definir se limite conta total de recorrência, por dia ou ocorrência; não impor limite arbitrário silenciosamente. Datas de período letivo e recessos são configuráveis.
-- Gestão do coordenador: como substituí-lo futuramente sem cadastro público; provisionamento individual inicial, sem senha padrão real.
-- Redefinição de senha via autorização do coordenador: mecanismo de entrega segura do token e prazo específico a definir.
-- Edição de reservas de terceiros, de própria reserva coordenador e preservação de condições anteriores: definir transição detalhada sem contrariar nova aprovação de edição pelo professor; reserva própria coord autoaprovada conforme regra.
-- Contraproposta: liberar ocupações da solicitação original substituídas ao propor novas condições, de modo que horários ofertados estejam livres; definir com Moisés tratamento de itens originais não ofertados, recusados/expirados e conflitos na aceitação. Não manter oferta bloqueada. Reanalisar conflito é recomendação técnica.
-- Ativar professor com pelo menos uma disciplina aprovada foi recomendação técnica; confirmação se necessário. Desativar professor/disciplina com futuras reservas e política de alteração de nome/e-mail ou catálogo histórico requer regra explícita; não apagar registros.
-- Feriados/recessos foram explicitamente excluídos nas recorrentes; disponibilidade avulsa nessas datas precisa confirmação (proposta: indisponível). Disponibilidade fora período letivo para avulsas a confirmar.
-- Bloqueio de horário após limite 20min: respeitar limite comum; proposta técnica impedir bloco incompatível, mostrar impacto. Recusa das reservas parciais exige motivo; forma de aplicar motivo em massa a definir.
-- Quantidade de solicitações abertas, paginação, limites de relatório e versões exatas de software: decidir na implementação, sem alterar regras. Taxa do gráfico mede reservas confirmadas/capacidade elegível; escolher tratamento de períodos sem disponibilidade, respeitar ausência de presença física.
-- Escopo completo é ambicioso para 2 semanas. Registrar pendências se necessário e priorizar essenciais; nenhum item removido automaticamente.
+# 14 | Decisões de Moisés e pontos em aberto
+
+## 18 decisões aprovadas para a Sprint 2
+
+Estas definições prevalecem sobre as propostas anteriores nos documentos de planejamento. A implementação aguarda autorização separada.
+
+1. Usar @ifpi.edu.br como domínio institucional aprovado para o projeto, sujeito à confirmação institucional. Manter domínio configurável e dados fictícios na demonstração.
+2. Manhã das 07h às 12h.
+3. Tarde das 12h às 18h.
+4. Noite das 18h às 22h.
+5. Limite inicial de 6 blocos por solicitação avulsa, configurável pelo coordenador.
+6. Antecedência máxima inicial de 30 dias para avulsas, configurável pelo coordenador.
+7. Reservas periódicas até o fim do período letivo, com limite por ocorrência.
+8. Exigir ao menos uma disciplina aprovada para ativar o professor.
+9. Ao desativar professor, mostrar o impacto, pedir confirmação, cancelar as reservas futuras permitidas e notificar.
+10. Impedir a desativação de disciplina enquanto houver reservas futuras vinculadas.
+11. A coordenação autoriza a recuperação de senha e entrega um link temporário por canal privado.
+12. O link vale 30 minutos e só pode ser usado uma vez.
+13. Impedir avulsas em feriados e recessos.
+14. Impedir avulsas fora do período letivo.
+15. Exigir a senha atual e validar o domínio institucional ao alterar o e-mail.
+16. Aceitar motivo comum ou individual na recusa em massa. Cada bloco recusado precisa de motivo.
+17. Ao propor novas condições, liberar os horários originais substituídos e preservar os demais. Os horários ofertados continuam livres até o aceite. Revalidar todos os itens atomicamente ao aceitar.
+18. Preservar os dados acadêmicos originais da reserva mesmo após alterações nos cadastros.
+
+## Pontos que ainda exigem alinhamento quando aplicáveis
+
+- Confirmar a grafia de Níveia e Henri e a definição acadêmica do Product Owner. Usar a identificação textual do IFPI enquanto faltarem ativos autorizados.
+- Confirmar o domínio com a instituição antes de uso institucional. Manter o ambiente de testes com dados fictícios.
+- Definir o processo de substituição do coordenador único. Manter o provisionamento individual e o acesso restrito.
+- Na recuperação, combinar o canal privado concreto de entrega do link. O prazo e o uso único já foram aprovados.
+- Detalhar as transições em edições administrativas de reservas próprias e de terceiros, respeitando as regras aprovadas de autorização e histórico.
+- Aplicar o limite por ocorrência na recorrência. Se o valor numérico precisar de configuração própria, alinhar com Moisés antes de fixá-lo. O valor de seis blocos foi aprovado para avulsas.
+- Nas contrapropostas, preservar os blocos não substituídos e impedir reservas automáticas em caso de conflito. Alinhar eventuais detalhes de nova análise quando necessários.
+
+## Critérios para execução
+
+Respeitar o limite de cancelamento de cada bloco. Em bloqueios, impedir a operação no bloco incompatível e explicar o impacto. Para o gráfico, mostrar “sem capacidade disponível” com divisor zero. Definir paginação, filtros técnicos e versões compatíveis na implementação. Alinhar qualquer restrição nova de negócio com Moisés. Registrar entregas e pendências sem remover requisitos do backlog.
