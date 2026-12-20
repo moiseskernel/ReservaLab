@@ -57,12 +57,14 @@ def programar(autor, periodo, de, ate, itens, **atividade):
     if not periodo.inicio <= de <= ate <= periodo.fim or any(not de <= dia <= ate for _, dia, _ in itens):
         raise ValidationError("O intervalo está fora do período letivo.")
     serie = Programacao.objects.create(periodo=periodo, inicio=de, fim=ate)
+    # Solicitar obtém as travas do professor e dos laboratórios antes das FKs do padrão.
+    pedido = solicitar(autor, itens, programacao=serie, **atividade)
     padroes = {(lab, dia.weekday(), hora) for lab, dia, hora in itens}
     PadraoSemanal.objects.bulk_create([
         PadraoSemanal(programacao=serie, laboratorio_id=lab, dia_semana=dia, hora_inicio=hora)
         for lab, dia, hora in sorted(padroes)
     ])
-    return solicitar(autor, itens, programacao=serie, **atividade)
+    return pedido
 
 
 def conferir_alteracao(pedido, autor, itens, agora, ignorar=(), motivo=""):

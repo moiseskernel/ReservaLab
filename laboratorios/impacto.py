@@ -80,7 +80,8 @@ def aplicar(lab, dados, previa):
     encerrar(blocos, agora, dados.get("motivo", "Desativação do laboratório"), "bloqueio" if dados else "desativacao")
     if not dados:
         lab.ativo = False
-        lab.save(update_fields=["ativo"])
+        lab.desativado_em = agora
+        lab.save(update_fields=["ativo", "desativado_em"])
         return "Laboratório desativado. Histórico preservado."
     # Cada hora pode ser liberada separadamente, inclusive após um bloqueio parcial.
     for instante in vagas:

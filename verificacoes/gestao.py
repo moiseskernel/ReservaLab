@@ -49,7 +49,8 @@ class GestaoWeb(StaticLiveServerTestCase):
                     p.wait_for_url("**/inicio/")
 
                 def confirmar():
-                    p.click("#confirmar button.primario")
+                    with p.expect_navigation(wait_until="domcontentloaded"):
+                        p.click("#confirmar button.primario")
                     p.wait_for_selector(".avisos")
 
                 dia = timezone.localdate() + timedelta(days=7 + 21 * i)
@@ -121,5 +122,10 @@ class GestaoWeb(StaticLiveServerTestCase):
                 p.click("text=Confirmar bloqueio")
                 confirmar()
                 self.assertIn("2 horário", p.inner_text(".avisos"))
+                p.locator("details summary").last.click()
+                p.locator("details[open] input[name=motivo]").fill("Serviço concluído")
+                p.locator("details[open] button").click()
+                confirmar()
+                self.assertIn("desbloqueado", p.inner_text(".avisos"))
                 p.close()
             navegador.close()

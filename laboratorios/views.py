@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from usuarios.views import coordenacao
 from .models import Laboratorio
@@ -30,6 +31,8 @@ def salvar(request, pk=None):
     if form.is_valid():
         try:
             with transaction.atomic():
+                if not lab:
+                    form.instance.ativado_em = timezone.now()
                 form.save()
         except IntegrityError:
             form.add_error("codigo", "Confira se o código está disponível.")

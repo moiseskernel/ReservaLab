@@ -25,10 +25,11 @@
 {% if form %}
 <h2 class="my-6">Bloqueios em vigor e futuros</h2>
 {% for item in ativos %}
-<form class="painel mb-4" method="post" action="{% url 'liberar' lab.pk item.pk %}" data-confirmar="Desbloquear este horário? Reservas canceladas não serão restauradas.">
-{% csrf_token %}<b>{{ item.inicio|date:"d/m/Y H:i" }} – {{ item.fim|date:"H:i" }}</b>
-<p>{{ item.justificativa }}</p><label class="mt-3" for="motivo-{{ item.pk }}">Motivo da liberação</label>
+<details class="painel mb-3">
+<summary class="cursor-pointer"><b>{{ item.inicio|date:"d/m/Y H:i" }} – {{ item.fim|date:"H:i" }}</b> · {{ item.justificativa }} <span class="link ml-2">Liberar horário</span></summary>
+<form method="post" action="{% url 'liberar' lab.pk item.pk %}" data-confirmar="Desbloquear este horário? Reservas canceladas não serão restauradas.">
+{% csrf_token %}<label class="mt-3" for="motivo-{{ item.pk }}">Motivo da liberação</label>
 <input id="motivo-{{ item.pk }}" required name="motivo"><button class="secundario mt-3">Desbloquear</button>
-</form>{% empty %}<p>Sem bloqueios neste laboratório.</p>{% endfor %}{% endif %}
+</form></details>{% empty %}<p>Sem bloqueios neste laboratório.</p>{% endfor %}{% endif %}
 </div>
 {% endblock %}

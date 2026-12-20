@@ -8,4 +8,4 @@ class Command(BaseCommand):
     help = "Atualiza prazos dos blocos e entrega eventos pendentes quando o serviço estiver instalado."
 
     def handle(self, **opcoes):
-        self.stdout.write(f"Blocos atualizados: {reconciliar()}. Eventos reenviados: {entregar_pendentes()}.")
+        self.stdout.write(f"Estados atualizados: {reconciliar()}. Eventos reenviados: {entregar_pendentes()}.")

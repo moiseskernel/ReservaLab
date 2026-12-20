@@ -1,8 +1,14 @@
 # ReservaLab · IFPI Campus Angical
 
-Protótipo acadêmico local. Sprint 1 aprovada por Moisés. Sprint 2 em desenvolvimento, com reservas avulsas disponíveis para revisão local. A versão de planejamento original está no commit b89217c. Não utilize dados reais, não publique na rede e não compartilhe .env nem .local.
+Protótipo acadêmico local. Sprint 1 aprovada por Moisés. Sprint 2 em desenvolvimento, com a frente de reservas de Moisés disponível para revisão local. A versão de planejamento original está no commit b89217c. Não utilize dados reais, não publique na rede e não compartilhe .env nem .local.
 
-## Abrir nesta máquina
+## Execução no Windows
+
+Com o MySQL exclusivo do projeto em execução, dê dois cliques em **Iniciar_ReservaLab.bat**. Aguarde o navegador abrir em [ReservaLab](http://127.0.0.1:8000/). Para fechar, use **Encerrar_ReservaLab.bat**. O encerramento identifica a instância local e deixa o banco ligado. O script de início verifica as migrações e atualiza vencimentos a cada 30 segundos enquanto estiver aberto. A pasta .local guarda o estado e o arquivo servidor.log.
+
+Em uma cópia nova, prepare os pré-requisitos descritos abaixo, rode **Instalar_ReservaLab.bat**, complete o .env criado e rode o instalador novamente. Ele pede autorização para migrar e oferece separadamente a demonstração. Só é necessário definir as senhas no primeiro acesso. Se a porta 8000 estiver em uso, feche a instância anterior pelo método com que foi iniciada. Consulte [instalação e validação](docs/17_ENTREGA_MOISES.md).
+
+## Abrir manualmente nesta máquina
 
 O projeto preparado está em C:\projetos\ReservaLab. Abra essa pasta no Explorador, clique na barra de endereço, digite powershell e pressione Enter. Os comandos usam o Python do projeto. Não é preciso ativar o ambiente virtual.
 
@@ -41,7 +47,7 @@ pnpm.cmd run build
 
 4. Abra [ReservaLab](http://127.0.0.1:8000/). Escolha Professor para prof.demo ou Coordenador para coord.demo. O parâmetro --insecure permite servir os arquivos estáticos locais do Django com DEBUG desligado. Use-o apenas nesta demonstração em loopback. Se a porta estiver ocupada por outro programa, escolha 8001 e ajuste a URL.
 
-Para encerrar, pressione Ctrl+C na janela do servidor iniciado por você. Se iniciou o MySQL pelo comando acima, faça o mesmo na janela do mysqld e aguarde o encerramento. Nunca finalize todos os processos mysqld. Os scripts de dois cliques pertencem à Sprint 2.
+Para encerrar, pressione Ctrl+C na janela do servidor iniciado por você. Se iniciou o MySQL pelo comando acima, faça o mesmo na janela do mysqld e aguarde o encerramento. Nunca finalize todos os processos mysqld.
 
 ## Roteiro de validação
 
@@ -52,20 +58,20 @@ Para encerrar, pressione Ctrl+C na janela do servidor iniciado por você. Se ini
 - Filtre a agenda por data, turno e laboratório. Use Tab e Enter para abrir um bloco e Esc para fechar. No celular, deslize a grade na horizontal. Troque o tema no cabeçalho. A preferência vale durante a sessão da aba.
 - Saia e solicite um cadastro com e-mail fictício terminado em @campus.example. Selecione duas disciplinas. Tente entrar enquanto aguarda análise.
 - Entre como coordenador, abra Cadastros, aprove a conta e uma disciplina, recuse a outra e confirme. A conta passa a entrar como professor. Somente vínculos aprovados com disciplinas ativas entram na consulta de disciplinas válidas. A recusa de uma conta exige motivo.
-- Em Disciplinas, adicione um código único. Em Laboratórios, crie um laboratório fictício, edite e desative. A desativação é lógica. Laboratórios com ocupações atuais ou futuras ficam protegidos até existir o fluxo de cancelamento com aviso.
+- Em Disciplinas, adicione um código único. Em Laboratórios, crie um laboratório fictício, edite e desative. A desativação é lógica. Confira o impacto antes de confirmar o cancelamento das reservas futuras. Aguarde o término de aulas em andamento para desativar o laboratório.
 
-A carga também cria docente.demo, três disciplinas, três laboratórios, quatro bloqueios e doze reservas nos quatro próximos dias de segunda a sábado. Repetir demonstracao mantém as alterações e as datas. Após essas datas, filtre pela semana original. Ao abrir o início, a agenda ou as listas de reservas, o servidor expira pendências com mais de 20 minutos de atraso e conclui aprovações encerradas. Para atualizar manualmente, execute `manage.py atualizar_reservas` com o Python do projeto. Ainda não há tarefa agendada em segundo plano. Os eventos ficam registrados até a integração com as notificações de Augusto.
+A carga também cria docente.demo, três disciplinas, três laboratórios, quatro bloqueios e doze reservas nos quatro próximos dias de segunda a sábado. Repetir demonstracao mantém as alterações e as datas. Após essas datas, filtre pela semana original. Ao abrir o início, a agenda ou as listas de reservas, o servidor expira pendências com mais de 20 minutos de atraso e conclui aprovações encerradas. Para atualizar manualmente, execute `manage.py atualizar_reservas` com o Python do projeto. A execução manual com runserver depende das consultas ou do comando de atualização. Os eventos ficam registrados até a integração com as notificações de Augusto.
 
 ## Reproduzir em uma pasta nova
 
-Ambiente validado com Python 3.13.18, Django 5.2.20, mysqlclient 2.3.2, MySQL Community 8.0.46, Node 24.24 e pnpm 11.25.0. Dependências Python em requirements.txt e requirements-testes.txt. O frontend usa Tailwind CSS 4.1.17, Inter variável, FullCalendar 6 e Lucide. Versões em package.json e pnpm-lock.yaml. Os recursos são servidos localmente. Chart.js e ReportLab entram nos módulos da Sprint 2.
+Ambiente validado com Python 3.13.18, Django 5.2.20, mysqlclient 2.3.2, MySQL Community 8.0.46, Node 24.24 e pnpm 11.25.0. Dependências Python em requirements.txt e requirements-testes.txt. O frontend usa Tailwind CSS 4.1.17, Inter variável, FullCalendar 6 e Lucide. Versões em package.json e pnpm-lock.yaml. Os recursos são servidos localmente. Chart.js 4.5.1 e ReportLab 4.4.10 estão disponíveis para os módulos de Augusto.
 
 1. Use Python 3.13 já instalado e pnpm disponível. Abra PowerShell na raiz. Em uma cópia nova, execute os comandos a seguir. Não substitua o .env da máquina preparada.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-testes.txt
-pnpm.cmd install --frozen-lockfile --ignore-scripts
+pnpm.cmd --store-dir .local/pnpm install --frozen-lockfile --ignore-scripts
 pnpm.cmd run build
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
@@ -88,14 +94,15 @@ pnpm.cmd run build
 .\.venv\Scripts\python.exe manage.py check
 .\.venv\Scripts\python.exe manage.py makemigrations --check
 .\.venv\Scripts\python.exe manage.py test
-.\.venv\Scripts\python.exe manage.py test verificacoes.interface verificacoes.avulsas
+.\.venv\Scripts\python.exe manage.py test verificacoes.interface verificacoes.avulsas verificacoes.gestao
+.\.venv\Scripts\python.exe manage.py documentar_banco --conferir
 ```
 
 ## Organização
 
 - config configura Django e rotas. usuarios concentra autenticação, análise de cadastro e disciplinas. laboratorios trata o catálogo. reservas armazena blocos e monta a agenda. dashboard agrega os indicadores disponíveis.
 - templates e static contêm a interface. frontend compila e copia dependências locais. O ambiente, os dados, as capturas e os arquivos gerados ficam fora do Git.
-- [Planejamento](PROMPT_MESTRE.md), [escopo](docs/01_ESCOPO.md), [Sprint 1](docs/09_SPRINT_1.md), [critérios](docs/11_TESTES_BDD.md), [progresso](docs/13_PROGRESSO.md), [decisões abertas](docs/14_DECISOES_PENDENTES.md) e [modelo de dados do incremento](docs/15_DADOS_SPRINT_1.md).
+- [Planejamento](PROMPT_MESTRE.md), [escopo](docs/01_ESCOPO.md), [Sprint 1](docs/09_SPRINT_1.md), [critérios](docs/11_TESTES_BDD.md), [progresso](docs/13_PROGRESSO.md), [decisões abertas](docs/14_DECISOES_PENDENTES.md) e [modelo de dados da Sprint 2](docs/16_BANCO_SPRINT_2.md).
 - Equipe acadêmica informada no planejamento inicial em [08](docs/08_PRODUCT_BACKLOG.md). Divisão da Sprint 2 nos documentos de [Moisés](docs/PROMPT_SPRINT_2_MOISES.md) e [Augusto](docs/PROMPT_SPRINT_2_AUGUSTO.md). Consulte o progresso para o estado atual.
 
 ## Encerramento manual da sessão preparada pelo Codex
