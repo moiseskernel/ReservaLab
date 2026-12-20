@@ -65,3 +65,8 @@ Este alinhamento permanece em planejamento. A ordem sugerida e os nomes de integ
 ### Aprovação das 18 decisões e entrega dos prompts
 
 Moisés aprovou as 18 decisões registradas em [docs/14](14_DECISOES_PENDENTES.md). As premissas anteriores ficam atualizadas por esse registro. Foram preparados os prompts independentes de [Moisés](PROMPT_SPRINT_2_MOISES.md) e [Augusto](PROMPT_SPRINT_2_AUGUSTO.md). O primeiro uso é somente para leitura e alinhamento. A implementação da Sprint 2 aguarda uma mensagem separada de início de Moisés.
+
+### Confirmação pessoal de Moisés
+
+Moisés ratificou a aprovação da Sprint 1, as 18 decisões e a divisão de responsabilidades com Augusto. Definiu Mike para o coordenador (coord.demo) e José Neto para o professor (prof.demo) na demonstração. A Sprint 2 segue em planejamento até o sinal de início.
+Atualização local dos dois nomes verificada com preservação das senhas. Carga inicial e consultas validadas com 5 testes no MySQL isolado.

@@ -31,8 +31,8 @@ class Command(BaseCommand):
 
         pessoas = []
         for login, nome, perfil in [
-            ("coord.demo", "Marina Prado", "coordenador"),
-            ("prof.demo", "Rafael Lima", "professor"),
+            ("coord.demo", "Mike", "coordenador"),
+            ("prof.demo", "José Neto", "professor"),
             ("docente.demo", "Clara Freitas", "professor"),
         ]:
             pessoas.append(Usuario.objects.create_user(

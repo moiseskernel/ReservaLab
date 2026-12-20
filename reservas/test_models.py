@@ -17,6 +17,8 @@ class Integridade(TestCase):
 
     def test_seed_idempotente(self):
         call_command("demonstracao")
+        self.assertEqual(Usuario.objects.get(username="coord.demo", perfil="coordenador").nome_completo, "Mike")
+        self.assertEqual(Usuario.objects.get(username="prof.demo", perfil="professor").nome_completo, "José Neto")
         self.assertEqual(Ocupacao.objects.count(), 16)
         self.assertFalse(Usuario.objects.first().has_usable_password())
 
