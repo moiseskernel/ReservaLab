@@ -112,6 +112,10 @@ if (pedido) {
     return false
   }
   async function avancar() {
+    if (atual === 0 && pedido.elements.tipo.value === 'periodica') {
+      location.assign(pedido.dataset.semanal)
+      return
+    }
     for (const campo of etapas[atual].querySelectorAll('select,input')) {
       if (!campo.reportValidity()) return
     }

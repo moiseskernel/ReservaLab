@@ -22,7 +22,7 @@ function detalhes(bloco) {
     texto.textContent = valor
     lista.append(termo, texto)
   }
-  if (bloco.passado) lista.append('Horário passado · somente consulta')
+  if (bloco.passado && !Object.keys(bloco.acoes).length) lista.append('Horário passado · somente consulta')
   const acao = caixa.querySelector('#acao-reserva')
   acao.hidden = bloco.estado !== 'disponivel' || bloco.passado || Boolean(bloco.impedimento)
   const link = acao.querySelector('a')

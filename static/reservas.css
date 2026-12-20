@@ -27,3 +27,12 @@
  .selecao{padding:10px}
  .rodape-etapa{gap:8px}
 }
+
+.dias fieldset>div{display:flex;gap:8px 18px;flex-wrap:wrap}
+.campos .horas label{margin:0}
+.campos input[type=checkbox]{flex-shrink:0}
+.reserva-conteudo form>p{max-width:75ch}
+
+.reserva-conteudo .painel.campos{display:grid;grid-template-columns:minmax(0,1fr)}
+.reserva-conteudo .campos>label{margin-bottom:-12px}
+.reserva-conteudo .campos>.rodape-etapa{margin-top:4px}

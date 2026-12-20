@@ -93,3 +93,6 @@ Augusto parte de 9803e80 em augusto/notificacoes para PB25. O contrato em reserv
 
 ### Frente de Moisés · Gestão de reservas e laboratórios
 PB17–19 em codex/gestao-reservas sobre 34e690e. Edição versionada, cancelamento por bloco, impacto e confirmação de bloqueio, desbloqueio motivado, desativação de laboratório e serviços de apoio à gestão de contas. Atualizadas as duas definições em docs/14 e preparada a estrutura relacional da recorrência. Chart.js 4.5.1 e ReportLab 4.4.10 instalados localmente. Build e 36 testes em MySQL isolado passaram, incluindo titularidade, prazo de 20 minutos e mudança de impacto. Migrações da demonstração e revisão visual conjunta pendentes. Próximo módulo PB20 e PB22.
+
+### Programações semanais e contrapropostas
+PB20, PB22, PB23, PB26 e PB32 em codex/programacoes sobre 5122a54. Prévia com conflitos e exceções, seleção por data, limite por dia independente, escopos de cancelamento, alterações próprias e propostas com prazo pelo primeiro bloco afetado, resposta e expiração. 42 testes passaram e a suíte específica passou novamente com a nova corrida simultânea entre aceite e pedido (7/7). Fluxo completo em Edge a 390, 768 e 1440 px, incluindo edição, cancelamento futuro e bloqueio, passou antes e após o ajuste de espaçamento. Próximos passos são os serviços de consulta para Augusto, scripts, documentação e validação final.

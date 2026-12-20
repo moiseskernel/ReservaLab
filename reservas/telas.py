@@ -13,7 +13,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from usuarios.views import coordenacao
 from .forms import Atividade, Excecao, FiltrosCentral, FiltrosPessoais, Horarios, Limites, Periodo
-from .models import PeriodoLetivo, Reserva, Solicitacao
+from .models import Contraproposta, PeriodoLetivo, Reserva, Solicitacao
 from .prazos import dentro_do_prazo, inicio, reconciliar
 from .servicos import decidir, limites, solicitar, validar_horarios
 
@@ -21,6 +21,8 @@ from .servicos import decidir, limites, solicitar, validar_horarios
 @login_required
 @require_http_methods(["GET", "POST"])
 def nova(request):
+    if request.POST.get("tipo") == "periodica":
+        return redirect("semanal")
     configuracao = limites()
     hoje = timezone.localdate()
     enviado = request.method == "POST"
@@ -99,6 +101,8 @@ def minhas(request):
         if blocos:
             grupos.append((pedido, blocos))
     return render(request, "reservas/minhas.html", {
+        "propostas": Contraproposta.objects.filter(solicitacao__usuario=request.user, status="aguardando")
+            .select_related("solicitacao").prefetch_related("itens", "substituidos") if not historico else [],
         "titulo": "Minhas reservas", "grupos": grupos, "historico": historico,
         "filtros": filtros, "pagina": pagina,
     })

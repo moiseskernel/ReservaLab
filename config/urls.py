@@ -2,12 +2,15 @@ from django.urls import path
 
 from dashboard.views import inicio
 from laboratorios import impacto, views as labs
-from reservas import acoes, telas
+from reservas import acoes, semanais, telas
 from reservas.prazos import atualizar_antes_de_consultar
 from reservas.views import agenda
 from usuarios import views as contas
 
 urlpatterns = [
+    path("reservas/periodica/", semanais.semanal, name="semanal"),
+    path("reservas/<int:pk>/propor/", semanais.semanal, name="propor"),
+    path("contrapropostas/<int:pk>/responder/", semanais.resposta, name="responder"),
     path("reservas/<int:pk>/editar/", acoes.alterar, {"acao": "editar"}, name="editar_reserva"),
     path("reservas/<int:pk>/cancelar/", acoes.alterar, {"acao": "cancelar"}, name="cancelar_reserva"),
     path("reservas/nova/", telas.nova, name="nova_reserva"),

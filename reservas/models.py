@@ -191,6 +191,7 @@ class Contraproposta(models.Model):
     justificativa = models.TextField()
     criada_em = models.DateTimeField(auto_now_add=True)
     prazo = models.DateTimeField(db_index=True)
+    justificativa_resposta = models.TextField(blank=True)
     respondida_em = models.DateTimeField(null=True, blank=True)
     status = models.CharField(default="aguardando", max_length=12, choices=[
         ("aguardando", "Aguardando"), ("aceita", "Aceita"), ("recusada", "Recusada"),

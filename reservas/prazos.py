@@ -6,7 +6,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from .eventos import registrar
-from .models import Ocupacao, Reserva
+from .models import Contraproposta, Ocupacao, Reserva
 
 
 def atualizar_antes_de_consultar(funcao):
@@ -50,5 +50,14 @@ def reconciliar():
                 if bloco.status == "expirado":
                     registrar(bloco.solicitacao, "expiracao",
                               f"Expirou o horário de {bloco.data:%d/%m} às {bloco.hora_inicio:%H:%M}.")
+                total += 1
+    vencidas = Contraproposta.objects.filter(status="aguardando", prazo__lte=agora)
+    for codigo in list(vencidas.values_list("pk", flat=True)):
+        with transaction.atomic():
+            proposta = vencidas.select_for_update().filter(pk=codigo).first()
+            if proposta:
+                proposta.status = "expirada"
+                proposta.save(update_fields=["status"])
+                registrar(proposta.solicitacao, "expiracao", f"Contraproposta #{codigo} expirada.")
                 total += 1
     return total

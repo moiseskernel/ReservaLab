@@ -29,6 +29,7 @@
     <small>Solicitação #{{ pedido.pk }} · {{ pedido.data_solicitacao|date:"d/m/Y H:i" }}</small>
     <h2 class="mt-2">{{ pedido.nome_professor }} · {{ pedido.nome_disciplina }}</h2>
     <p class="mt-2">{{ pedido.turma }} · {{ pedido.descricao_atividade }}</p>
+    {% if pedido.programacao_id %}<a class="link mt-3" href="{% url 'propor' pedido.pk %}">Propor novos horários</a>{% endif %}
     {% if pedido.justificativa_dois_labs %}<p class="mt-2"><b>Dois laboratórios</b> · {{ pedido.justificativa_dois_labs }}</p>{% endif %}
     {% for bloco in grupo.list %}
     <div class="bloco-decisao">

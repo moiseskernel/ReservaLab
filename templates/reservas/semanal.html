@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load static %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'reservas.css' %}"><script defer src="{% static 'periodo.js' %}"></script>{% endblock %}
+{% block conteudo %}
+<div class="reserva-conteudo">
+<a class="link mb-4" href="{% url 'agenda' %}">← Agenda</a>
+<h1>{{ titulo }}</h1>
+{% if pedido %}<p class="mt-3">{{ pedido.nome_professor }} · {{ pedido.nome_disciplina }} · {{ pedido.turma }}</p>
+{% else %}<ol class="etapas"><li>1 · Tipo</li><li {% if not revisao %}aria-current="step"{% endif %}>2 · Horários</li><li {% if revisao %}aria-current="step"{% endif %}>3 · Confirmar</li></ol>{% endif %}
+{% if erro %}<p class="errorlist" role="alert">{{ erro }}</p>{% endif %}
+<form class="painel campos" method="post">{% csrf_token %}
+{% if not revisao %}
+{% for nome, valor in valores.items %}<input type="hidden" name="{{ nome }}" value="{{ valor }}">{% endfor %}
+<h2>Programação semanal</h2><p>Escolha até {{ limite }} blocos por dia. Feriados, recessos e conflitos serão indicados antes do envio.</p>
+{{ padrao.non_field_errors }}
+{% if pedido %}{{ padrao.originais.as_field_group }}<p>Os horários que ficarem desmarcados serão mantidos.</p>{% endif %}
+<div>{{ padrao.periodo.as_field_group }}
+<small id="vigencia" role="status"></small></div>
+<div class="dupla"><div>{{ padrao.de.as_field_group }}</div><div>{{ padrao.ate.as_field_group }}</div></div>
+<div class="dias">{{ padrao.dias.as_field_group }}</div>
+{{ padrao.laboratorios.as_field_group }}
+<div class="horas">{{ padrao.horas.as_field_group }}</div>
+<div class="rodape-etapa">
+{% if not pedido %}<a class="secundario" href="{% url 'nova_reserva' %}">Voltar</a>{% endif %}
+<button class="primario">Conferir datas</button></div>
+{% else %}
+{% for campo in padrao %}{{ campo.as_hidden }}{% endfor %}
+{% if pedido %}<div><b>Substituir</b>{% for bloco in padrao.cleaned_data.originais %}<p>{{ bloco }}</p>{% endfor %}</div>
+{% if not propria %}<p>Ao enviar, os originais selecionados serão liberados. A oferta só ocupará a agenda após o aceite. O prazo termina, no máximo, no primeiro horário afetado.</p>{% endif %}{% endif %}
+{% if conflitos %}<div><h2>Fora da seleção · {{ conflitos|length }}</h2>
+{% for aviso in conflitos %}<p class="mt-2">{{ aviso }}</p>{% endfor %}</div>{% endif %}
+{% if livres %}
+<fieldset><legend>Horários disponíveis · {{ livres|length }}</legend>
+<p>Desmarque os horários que deseja retirar.</p>
+{% for chave, linha in livres.items %}<label><input type="checkbox" name="itens" value="{{ chave }}" {% if chave in marcados %}checked{% endif %}> {{ linha.0 }}</label>{% endfor %}
+</fieldset>
+{{ form.as_div }}
+{% else %}<p>Nenhum horário disponível neste intervalo. Revise o período e os dias da semana.</p>{% endif %}
+<div class="rodape-etapa">
+<button class="secundario" name="etapa" value="voltar" formnovalidate>Voltar</button>
+{% if livres %}<button class="primario" name="etapa" value="confirmar">{% if pedido and not propria %}Enviar contraproposta{% else %}Confirmar programação{% endif %}</button>{% endif %}
+</div>
+{% endif %}
+</form>
+</div>
+{% endblock %}

@@ -51,7 +51,7 @@ class Horarios(forms.Form):
 
 
 class Atividade(forms.Form):
-    tipo = forms.ChoiceField(choices=[("avulsa", "Avulsa")], widget=forms.RadioSelect, initial="avulsa")
+    tipo = forms.ChoiceField(choices=[("avulsa", "Avulsa"), ("periodica", "Periódica")], widget=forms.RadioSelect, initial="avulsa")
     disciplina = forms.ModelChoiceField(queryset=Disciplina.objects.none())
     turma = forms.CharField(max_length=80)
     descricao_atividade = forms.CharField(label="Atividade", widget=forms.Textarea(attrs={"rows": 3}))

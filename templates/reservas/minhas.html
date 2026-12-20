@@ -13,6 +13,27 @@
   {% if historico %}<input type="hidden" name="aba" value="historico">{% endif %}
   {{ filtros.as_div }}<button class="primario">Filtrar</button>
 </form>
+{% for proposta in propostas %}
+<section class="painel mb-4">
+  <small>Contraproposta · Solicitação #{{ proposta.solicitacao_id }}</small>
+  <h2 class="mt-2">{{ proposta.solicitacao.nome_disciplina }} · {{ proposta.solicitacao.turma }}</h2>
+  <p class="my-3">{{ proposta.justificativa }}</p>
+  <b>Horários liberados</b>{% for anterior in proposta.substituidos.all %}<p>{{ anterior }}</p>{% endfor %}
+  <h3 class="mt-4 font-semibold">Novos horários</h3>
+  {% for item in proposta.itens.all %}<p>{{ item }}</p>{% endfor %}
+  <p class="mt-3">Responda até {{ proposta.prazo|date:"d/m/Y H:i" }}. Os horários dependem de disponibilidade no aceite.</p>
+  <form class="campos" method="post" action="{% url 'responder' proposta.pk %}" data-confirmar="Aceitar todos os horários propostos?">
+    {% csrf_token %}<input type="hidden" name="resposta" value="aceita">
+    <div><label for="just-{{ proposta.pk }}">Justificativa se usar dois laboratórios simultâneos</label>
+    <input name="justificativa" id="just-{{ proposta.pk }}"></div>
+    <div><button class="primario">Aceitar contraproposta</button></div>
+  </form>
+  <form class="mt-3" method="post" action="{% url 'responder' proposta.pk %}" data-confirmar="Recusar esta proposta? Os horários liberados continuarão livres.">
+    {% csrf_token %}<input type="hidden" name="resposta" value="recusada">
+    <button class="secundario">Recusar contraproposta</button>
+  </form>
+</section>
+{% endfor %}
 {% for pedido, blocos in grupos %}
 <section class="painel mb-4">
   <small>Solicitação #{{ pedido.pk }} · {{ pedido.estado }}{% if pedido.programacao_id %} · Semanal #{{ pedido.programacao_id }}{% endif %}</small>

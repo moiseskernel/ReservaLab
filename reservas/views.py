@@ -63,6 +63,8 @@ def montar_grade(laboratorio, segunda, inicio, fim, agora, pessoa=None):
                     terceiro = pedido.usuario_id != pessoa.pk
                     if timezone.make_aware(momento) >= agora and not (terceiro and pedido.programacao_id):
                         acoes["Editar"] = reverse("editar_reserva", args=[reserva.pk])
+                    if pessoa.coordenador and pedido.programacao_id and timezone.make_aware(momento) > agora:
+                        acoes["Alterar programação" if not terceiro else "Contraproposta"] = reverse("propor", args=[pedido.pk])
                     if dentro_do_prazo(reserva, agora):
                         acoes["Cancelar"] = reverse("cancelar_reserva", args=[reserva.pk])
                 detalhes = {"Professor": pedido.nome_professor,
