@@ -1,0 +1,25 @@
+<details class="sino-notificacoes">
+  <summary class="icone" aria-label="Notificações, {{ nao_lidas }} não lidas">
+    <i data-lucide="bell"></i>
+    {% if nao_lidas %}<span class="contador-notificacoes">{{ nao_lidas }}</span>{% endif %}
+  </summary>
+  <section class="painel-notificacoes" aria-label="Notificações recentes">
+    <div class="flex items-center justify-between gap-3">
+      <h2>Notificações</h2>
+      {% url 'notificacoes:lista' as url_notificacoes %}
+      <a class="link" href="{{ url_notificacoes }}">Ver todas</a>
+    </div>
+    {% for item in recentes %}
+      <article class="item-notificacao">
+        <a href="{{ item.destino }}" class="link-notificacao">
+          <strong>{{ item.titulo }}</strong>
+          <span>{{ item.mensagem }}</span>
+          <small>{{ item.criada_em|date:"d/m/Y H:i" }}</small>
+        </a>
+        <form method="post" action="{% url 'notificacoes:marcar_lida' item.pk %}">
+          {% csrf_token %}<button class="link" type="submit">Marcar como lida</button>
+        </form>
+      </article>
+    {% empty %}<p class="mt-4">Nenhuma notificação não lida.</p>{% endfor %}
+  </section>
+</details>

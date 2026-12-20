@@ -1,4 +1,4 @@
-{% load static %}
+{% load static notificacoes_tags %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -41,6 +41,7 @@
       <button class="icone" aria-label="Alternar menu" aria-controls="lateral" data-menu><i data-lucide="menu"></i></button>
       <strong>{{ titulo }}</strong>
       <button class="icone ml-auto" aria-label="Alternar tema" data-tema><i data-lucide="moon"></i></button>
+      {% sino_notificacoes %}
       <span class="text-right hidden sm:block"><b>{{ user.nome_completo }}</b><small>{{ user.get_perfil_display }}</small></span>
       <span class="avatar">{{ user.iniciais }}</span>
     </header>

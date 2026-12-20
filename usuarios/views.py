@@ -60,11 +60,25 @@ def cadastro(request):
         return redirect("inicio")
     form = Cadastro(request.POST if request.method == "POST" else None)
     if form.is_valid():
+        from notificacoes.servicos import criar_notificacao
+
         try:
             with transaction.atomic():
                 professor = form.save()
                 for disciplina in form.cleaned_data["disciplinas"]:
                     Vinculo.objects.create(usuario=professor, disciplina=disciplina)
+                coordenador = Usuario.objects.filter(
+                    perfil=Usuario.Perfil.COORDENADOR, status=Usuario.Status.ATIVA,
+                ).first()
+                if coordenador:
+                    criar_notificacao(
+                        destinatario=coordenador,
+                        evento="cadastro_criado",
+                        titulo="Novo cadastro de professor",
+                        mensagem=f"{professor.nome_completo} solicitou acesso.",
+                        referencia=f"cadastro:{professor.pk}",
+                        chave_ocorrencia=f"cadastro:{professor.pk}:criado",
+                    )
         except IntegrityError:
             form.add_error(None, "Usuário ou e-mail já cadastrado. Confira os dados.")
         else:
@@ -87,15 +101,36 @@ def analisar(request, pk):
     vinculos = list(pessoa.vinculos.select_for_update().select_related("disciplina"))
     form = Analise(vinculos, request.POST if request.method == "POST" else None)
     if form.is_valid():
+        from notificacoes.servicos import criar_notificacao
+
         agora = timezone.now()
         pessoa.status = form.cleaned_data["decisao"]
         pessoa.motivo_recusa = form.cleaned_data["motivo"] if pessoa.status == "recusada" else ""
         pessoa.data_decisao = agora
         pessoa.save(update_fields=["status", "data_decisao", "motivo_recusa"])
+        estado_conta = "aprovado" if pessoa.status == Usuario.Status.ATIVA else "recusado"
+        criar_notificacao(
+            destinatario=pessoa,
+            evento="cadastro_decidido",
+            titulo="Decisão sobre o cadastro",
+            mensagem=f"Seu cadastro foi {estado_conta} pela coordenação.",
+            referencia=f"cadastro:{pessoa.pk}",
+            chave_ocorrencia=f"cadastro:{pessoa.pk}:conta:{pessoa.status}",
+        )
         for vinculo in vinculos:
             vinculo.status = form.cleaned_data[f"disciplina_{vinculo.pk}"]
             vinculo.data_decisao = agora
             vinculo.save(update_fields=["status", "data_decisao"])
+            if vinculo.status:
+                resultado = "aprovado" if vinculo.status == Vinculo.Status.APROVADO else "recusado"
+                criar_notificacao(
+                    destinatario=pessoa,
+                    evento="disciplina_decidida",
+                    titulo="Decisão sobre disciplina",
+                    mensagem=f"Seu vínculo com {vinculo.disciplina.nome} foi {resultado}.",
+                    referencia=f"disciplina:{vinculo.disciplina_id}",
+                    chave_ocorrencia=f"vinculo:{vinculo.pk}:{vinculo.status}",
+                )
         messages.success(request, "Decisões registradas.")
         return redirect("cadastros")
     return render(request, "formulario.html", {

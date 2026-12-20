@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="flex items-center justify-between flex-wrap gap-4">
+  <div><h1>Notificações</h1><p class="mt-1">Avisos da sua conta e das suas atividades.</p></div>
+</div>
+<section class="lista-notificacoes mt-7" aria-label="Todas as notificações">
+  {% for item in pagina %}
+    <article class="painel item-notificacao {% if not item.lida %}nao-lida{% endif %}">
+      <a class="link-notificacao" href="{{ item.destino }}">
+        <strong>{{ item.titulo }}</strong><span>{{ item.mensagem }}</span>
+        <small>{{ item.criada_em|date:"d/m/Y H:i" }}</small>
+      </a>
+      {% if not item.lida %}
+      <form method="post" action="{% url 'notificacoes:marcar_lida' item.pk %}">
+        {% csrf_token %}<button class="secundario" type="submit">Marcar como lida</button>
+      </form>
+      {% else %}<span class="selo">Lida</span>{% endif %}
+    </article>
+  {% empty %}<p class="painel">Você ainda não recebeu notificações.</p>{% endfor %}
+</section>
+{% if pagina.has_other_pages %}
+<nav class="paginacao" aria-label="Paginação das notificações">
+  {% if pagina.has_previous %}<a class="secundario" href="?pagina={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a class="secundario" href="?pagina={{ pagina.next_page_number }}">Próxima</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
