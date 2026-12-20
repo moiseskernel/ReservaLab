@@ -6,7 +6,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from laboratorios.models import Laboratorio
-from reservas.models import Bloqueio, Ocupacao, Reserva, Solicitacao
+from reservas.models import Bloqueio, Configuracao, Ocupacao, PeriodoLetivo, Reserva, Solicitacao
 from usuarios.models import Disciplina, Usuario, Vinculo
 
 
@@ -23,6 +23,13 @@ class Command(BaseCommand):
             raise CommandError("Conflito na demonstração. Nenhuma mudança aplicada.") from erro
 
     def criar(self):
+        Configuracao.objects.get_or_create(pk=1)
+        if not PeriodoLetivo.objects.exists():
+            hoje = timezone.localdate()
+            PeriodoLetivo.objects.create(
+                nome="Período de demonstração", inicio=hoje - timedelta(days=30),
+                fim=hoje + timedelta(days=120),
+            )
         if Usuario.objects.filter(username="coord.demo", perfil="coordenador").exists():
             self.stdout.write("Demonstração já provisionada. Dados mantidos.")
             return
@@ -61,7 +68,7 @@ class Command(BaseCommand):
                 descricao=f"Espaço de práticas de {nome.lower()}.", recursos=recursos,
             ))
 
-        # Escolhe quatro dias futuros de aula. Não há fluxo de envio nesta Sprint.
+        # Escolhe quatro dias futuros de aula.
         dia = agora.date()
         for indice in range(4):
             dia += timedelta(days=1)
@@ -74,10 +81,11 @@ class Command(BaseCommand):
             ]:
                 pedido = Solicitacao.objects.create(
                     usuario=pessoas[professor], disciplina=disciplinas[materia],
+                    nome_professor=pessoas[professor].nome_completo, nome_disciplina=disciplinas[materia].nome,
                     turma="Informática 2A", descricao_atividade=atividade,
                 )
                 dados = dict(laboratorio=lab, data=dia, hora_inicio=time(hora))
-                reserva = Reserva.objects.create(**dados, solicitacao=pedido, status=estado,
+                reserva = Reserva.objects.create(**dados, solicitacao=pedido, status=estado, nome_laboratorio=str(lab),
                                                  data_decisao=agora if estado == "aprovado" else None)
                 Ocupacao.objects.create(**dados, reserva=reserva)
             inicio = timezone.make_aware(datetime.combine(dia, time(18)))

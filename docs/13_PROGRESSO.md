@@ -70,3 +70,9 @@ Moisés aprovou as 18 decisões registradas em [docs/14](14_DECISOES_PENDENTES.m
 
 Moisés ratificou a aprovação da Sprint 1, as 18 decisões e a divisão de responsabilidades com Augusto. Definiu Mike para o coordenador (coord.demo) e José Neto para o professor (prof.demo) na demonstração. A Sprint 2 segue em planejamento até o sinal de início.
 Atualização local dos dois nomes verificada com preservação das senhas. Carga inicial e consultas validadas com 5 testes no MySQL isolado.
+
+## Sprint 2 iniciada por Moisés · primeira entrega em desenvolvimento
+
+- Conferidas as branches remotas. Base disponível origin/sprint/1-revisao em 258f8ff. Base local sprint/2 em 9803e80 com Mike e José Neto. Desenvolvimento em moises/reservas-avulsas. Publicação e integração com Augusto aguardam autorização.
+- PB23, PB32 e preparação de PB14–16. Migrações 0003 e 0004 para calendário, limites, preservação de nomes e eventos. makemigrations --check sem divergências e 15 testes anteriores aprovados no banco isolado. migrate e demonstracao aplicados à base local. Mesmas 3 contas, 12 blocos e 16 ocupações antes e após, com um período fictício de 30 dias antes até 120 dias depois da carga.
+- O app de notificações e a estrutura da central ainda dependem do Augusto. Eventos ficam gravados na transação para entrega futura. Próximo passo é validar pedidos e decisões, incluindo concorrência.
