@@ -4,7 +4,17 @@
 <script defer src="{% static 'agenda.js' %}"></script>
 {% endif %}{% endblock %}
 {% block conteudo %}
-<h1>Agenda semanal</h1>
+<div class="flex flex-wrap justify-between items-center gap-3">
+  <h1>Agenda semanal</h1>
+  <div class="acoes">
+    {% if user.coordenador %}
+    <a class="link" href="{% url 'calendario_letivo' %}">Períodos e limites</a>
+    <a class="secundario" href="{% url 'central_reservas' %}">Analisar reservas</a>
+    {% endif %}
+    <a class="secundario" href="{% url 'minhas_reservas' %}">Minhas reservas</a>
+    {% if calendario %}<a class="primario" href="{% url 'nova_reserva' %}?laboratorio={{ calendario.codigo }}&amp;data={{ filtros.data.value }}"><i data-lucide="plus"></i>Nova reserva</a>{% endif %}
+  </div>
+</div>
 {% if filtros %}
 <form method="get" class="filtros my-5">
   {{ filtros.as_div }}<button class="primario"><i data-lucide="list-filter"></i>Filtrar</button>
@@ -36,6 +46,7 @@
   </div>
   <b>{{ calendario.laboratorio }}</b><p id="horario"></p>
   <dl class="mt-5"></dl>
+  <div id="acao-reserva" hidden><a class="primario" href="{% url 'nova_reserva' %}">Reservar horário</a></div>
 </dialog>
 {% else %}<a class="link" href="{% url 'agenda' %}">Limpar filtros</a>{% endif %}
 {% else %}<p class="mt-6">Nenhum laboratório ativo para consulta.</p>{% endif %}

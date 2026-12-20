@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<a href="{% url 'agenda' %}" class="link mb-4"><i data-lucide="arrow-left"></i>Agenda</a>
+<div class="flex flex-wrap items-center justify-between gap-4">
+  <h1>Minhas reservas</h1>
+  <a class="primario" href="{% url 'nova_reserva' %}"><i data-lucide="plus"></i>Nova reserva</a>
+</div>
+<div class="acoes my-6">
+  <a class="{% if historico %}secundario{% else %}primario{% endif %}" href="{% url 'minhas_reservas' %}">Atuais</a>
+  <a class="{% if historico %}primario{% else %}secundario{% endif %}" href="?aba=historico">Histórico</a>
+</div>
+<form method="get" class="filtros my-5">
+  {% if historico %}<input type="hidden" name="aba" value="historico">{% endif %}
+  {{ filtros.as_div }}<button class="primario">Filtrar</button>
+</form>
+{% for pedido, blocos in grupos %}
+<section class="painel mb-4">
+  <small>Solicitação #{{ pedido.pk }} · {{ pedido.estado }}</small>
+  <h2 class="mt-2">{{ pedido.nome_disciplina }} · {{ pedido.turma }}</h2>
+  <p>{{ pedido.descricao_atividade }}</p>
+  {% for bloco in blocos %}<div class="linha">
+    <div><b>{{ bloco.nome_laboratorio }}</b>
+    <p>{{ bloco.data|date:"d/m/Y" }} · {{ bloco.hora_inicio|time:"H:i" }} – {{ bloco.hora_fim|time:"H:i" }}</p></div>
+    <div><b>{{ bloco.get_status_display }}</b><p>{{ bloco.motivo_recusa }}{{ bloco.motivo_cancelamento }}</p></div>
+  </div>{% endfor %}
+</section>
+{% empty %}<p class="painel">Nenhuma reserva nesta aba.</p>{% endfor %}
+{% include "reservas/paginacao.html" %}
+{% endblock %}

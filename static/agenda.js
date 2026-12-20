@@ -2,9 +2,11 @@ const dados = JSON.parse(document.getElementById('dados').textContent)
 const estados = {
   disponivel: ['Disponível', 'plus'], aprovado: ['Aprovado', 'check'],
   pendente: ['Pendente', 'clock-3'], bloqueado: ['Bloqueado', 'lock-keyhole'],
+  concluido: ['Concluído', 'check-check'],
 }
 function rotulo(bloco) {
   if (bloco.passado && bloco.estado === 'disponivel') return ['Passado', 'history']
+  if (bloco.impedimento && bloco.estado === 'disponivel') return ['Indisponível', 'calendar-x']
   return estados[bloco.estado]
 }
 const caixa = document.querySelector('#detalhe')
@@ -21,6 +23,12 @@ function detalhes(bloco) {
     lista.append(termo, texto)
   }
   if (bloco.passado) lista.append('Horário passado · somente consulta')
+  const acao = caixa.querySelector('#acao-reserva')
+  acao.hidden = bloco.estado !== 'disponivel' || bloco.passado || Boolean(bloco.impedimento)
+  const link = acao.querySelector('a')
+  link.search = new URLSearchParams({
+    laboratorio: dados.codigo, data: bloco.start.slice(0, 10), hora: Number(bloco.start.slice(11, 13)),
+  })
   caixa.showModal()
 }
 
@@ -32,7 +40,10 @@ const semana = new FullCalendar.Calendar(agenda, {
   slotLabelInterval: '01:00', slotLabelFormat: {hour: '2-digit', minute: '2-digit', hour12: false},
   dayHeaderFormat: {weekday: 'short', day: '2-digit'}, height: 'auto', displayEventTime: false,
   events: dados.blocos.map(bloco => ({
-    start: bloco.start, end: bloco.end, classNames: [bloco.estado, bloco.passado ? 'anterior' : 'atual'],
+    start: bloco.start, end: bloco.end, classNames: [
+      bloco.estado === 'concluido' ? 'aprovado' : bloco.estado,
+      bloco.passado || bloco.impedimento ? 'anterior' : 'atual',
+    ],
     extendedProps: {bloco},
   })),
   eventContent({event}) {

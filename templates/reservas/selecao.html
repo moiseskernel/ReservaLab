@@ -1,0 +1,6 @@
+<fieldset class="selecao">
+  <legend>Seleção {{ forloop.counter }}</legend>
+  <div class="dupla"><div>{{ linha.laboratorio.as_field_group }}</div><div>{{ linha.data.as_field_group }}</div></div>
+  <div class="horas">{{ linha.horas.as_field_group }}</div>
+  <button class="link" type="button" data-remover>Remover seleção</button>
+</fieldset>

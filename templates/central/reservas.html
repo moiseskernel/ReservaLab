@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load static %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'reservas.css' %}"><script defer src="{% static 'decisoes.js' %}"></script>{% endblock %}
+{% block conteudo %}
+<a href="{% url 'agenda' %}" class="link mb-4"><i data-lucide="arrow-left"></i>Agenda</a>
+<h1>Reservas pendentes</h1>
+<form method="get" class="filtros my-5">
+  {{ filtros.as_div }}<button class="primario">Filtrar</button>
+</form>
+{% if request.GET %}<a href="{% url 'central_reservas' %}" class="link mb-4">Limpar filtros</a>{% endif %}
+{% if erro %}<p role="alert" class="painel errorlist">{{ erro }}</p>{% endif %}
+{% if blocos %}
+<form method="post" id="decisoes" data-confirmar="Confirmar decisões?">
+  {% csrf_token %}
+  <section class="painel my-5">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2>{{ blocos|length }} bloco{{ blocos|length|pluralize }} em análise{% if pagina.has_other_pages %} nesta página{% endif %}</h2>
+      <div class="acoes">
+        <button class="secundario" type="button" data-todos="aprovado">Aprovar todos</button>
+        <button class="secundario" type="button" data-todos="recusado">Recusar todos</button>
+        <button class="link" type="button" data-todos="">Limpar</button>
+      </div>
+    </div>
+    <label for="comum" class="mt-4">Motivo comum às recusas</label>
+    <input id="comum" name="motivo_comum" value="{{ request.POST.motivo_comum }}" placeholder="Aplicado aos blocos recusados sem motivo individual">
+  </section>
+  {% regroup blocos by solicitacao as grupos %}
+  {% for grupo in grupos %}{% with pedido=grupo.grouper %}
+  <section class="painel mb-4">
+    <small>Solicitação #{{ pedido.pk }} · {{ pedido.data_solicitacao|date:"d/m/Y H:i" }}</small>
+    <h2 class="mt-2">{{ pedido.nome_professor }} · {{ pedido.nome_disciplina }}</h2>
+    <p class="mt-2">{{ pedido.turma }} · {{ pedido.descricao_atividade }}</p>
+    {% if pedido.justificativa_dois_labs %}<p class="mt-2"><b>Dois laboratórios</b> · {{ pedido.justificativa_dois_labs }}</p>{% endif %}
+    {% for bloco in grupo.list %}
+    <div class="bloco-decisao">
+      <div><b>{{ bloco.nome_laboratorio }}</b><small>{{ bloco.data|date:"d/m/Y" }} · {{ bloco.hora_inicio|time:"H:i" }} – {{ bloco.hora_fim|time:"H:i" }}</small></div>
+      <div><label for="decisao_{{ bloco.pk }}">Decisão</label>
+      <select id="decisao_{{ bloco.pk }}" name="decisao_{{ bloco.pk }}">
+        <option value="">Manter pendente</option>
+        <option value="aprovado" {% if bloco.escolha == 'aprovado' %}selected{% endif %}>Aprovar</option>
+        <option value="recusado" {% if bloco.escolha == 'recusado' %}selected{% endif %}>Recusar</option>
+      </select></div>
+      <div><label for="motivo_{{ bloco.pk }}">Motivo individual</label>
+      <input id="motivo_{{ bloco.pk }}" name="motivo_{{ bloco.pk }}" value="{{ bloco.motivo }}"></div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endwith %}{% endfor %}
+  <div class="rodape-etapa items-center"><p id="placar" role="status"></p><button class="primario">Revisar decisões</button></div>
+</form>
+{% include "reservas/paginacao.html" %}
+{% else %}<p class="painel mt-6">{% if request.GET %}Nenhuma pendência para estes filtros.{% else %}Todas as reservas foram analisadas.{% endif %}</p>{% endif %}
+{% endblock %}

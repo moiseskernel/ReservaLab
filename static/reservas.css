@@ -1,0 +1,29 @@
+.reserva-conteudo{max-width:850px;margin:auto}
+.etapas,.rodape-etapa,.dupla,.bloco-decisao{display:flex;gap:16px}
+.etapas{margin:24px 0;gap:5px}
+.etapas li{flex:1;color:var(--suave);border-bottom:3px solid var(--linha);padding:10px 0;font-weight:600}
+.etapas [aria-current]{color:var(--tinta);border-color:var(--tinta)}
+.rodape-etapa{margin-top:24px;justify-content:flex-end;flex-wrap:wrap}
+.etapa[hidden],.selecao button[hidden]{display:none}
+.tipo,.resumo{background:var(--menta);border-radius:12px;padding:20px;margin:22px 0}
+.tipo label{display:flex;align-items:center;gap:10px;font-size:1.12rem}
+.tipo input[type=radio]{width:18px;min-height:18px;accent-color:var(--verde)}
+.selecao{padding:18px;border:1px solid var(--linha);border-radius:12px;margin-top:22px}
+.selecao>legend{padding:0 8px;color:var(--tinta)}
+.dupla>*{flex:1;min-width:0}
+.horas{margin:18px 0 6px}
+.horas fieldset>div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.horas label{display:flex;justify-content:center;align-items:center;gap:7px;border:1px solid var(--linha);border-radius:8px;min-height:44px;cursor:pointer;margin:0}
+.horas label:has(:checked){background:var(--menta);border-color:var(--tinta);color:var(--tinta);font-weight:600}
+.resumo li{margin-top:10px}
+.bloco-decisao{align-items:center;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--linha)}
+.bloco-decisao>div{flex:1;min-width:min(175px,100%)}
+#pedido button:disabled{opacity:.5;cursor:default}
+@media(max-width:640px){
+ .dupla{flex-direction:column}
+ .etapas li{font-size:.8rem}
+ .horas fieldset>div{grid-template-columns:repeat(3,1fr)}
+ .horas label{font-size:.83rem;gap:4px}
+ .selecao{padding:10px}
+ .rodape-etapa{gap:8px}
+}

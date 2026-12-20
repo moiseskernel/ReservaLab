@@ -2,7 +2,7 @@
 
 ## 18 decisões aprovadas para a Sprint 2
 
-Estas definições prevalecem sobre as propostas anteriores nos documentos de planejamento. A implementação aguarda autorização separada.
+Estas definições prevalecem sobre as propostas anteriores nos documentos de planejamento. Moisés autorizou o início da Sprint 2.
 
 1. Usar @ifpi.edu.br como domínio institucional aprovado para o projeto, sujeito à confirmação institucional. Manter domínio configurável e dados fictícios na demonstração.
 2. Manhã das 07h às 12h.

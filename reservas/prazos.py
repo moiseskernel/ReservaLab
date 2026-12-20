@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from functools import wraps
 
 from django.db import transaction
 from django.db.models import Q
@@ -6,6 +7,15 @@ from django.utils import timezone
 
 from .eventos import registrar
 from .models import Ocupacao, Reserva
+
+
+def atualizar_antes_de_consultar(funcao):
+    @wraps(funcao)
+    def consultar(request, *args, **kwargs):
+        if request.user.is_authenticated:
+            reconciliar()
+        return funcao(request, *args, **kwargs)
+    return consultar
 
 
 def inicio(bloco):

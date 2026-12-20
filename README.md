@@ -1,6 +1,6 @@
 # ReservaLab · IFPI Campus Angical
 
-Protótipo acadêmico local. Sprint 1 aprovada por Moisés. Sprint 2 em planejamento. A versão de planejamento original está no commit b89217c. Não utilize dados reais, não publique na rede e não compartilhe .env nem .local.
+Protótipo acadêmico local. Sprint 1 aprovada por Moisés. Sprint 2 em desenvolvimento, com reservas avulsas disponíveis para revisão local. A versão de planejamento original está no commit b89217c. Não utilize dados reais, não publique na rede e não compartilhe .env nem .local.
 
 ## Abrir nesta máquina
 
@@ -16,6 +16,14 @@ Se aparecer erro de conexão na porta 33316, abra outro PowerShell na mesma past
 
 ```powershell
 & 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe' "--defaults-file=$PWD\.local\my.ini" --console
+```
+
+   Ao atualizar uma cópia de demonstração da Sprint 1, aplique as migrações e inclua o período fictício com os comandos abaixo. Se já existir um período letivo, a carga conserva o calendário. Na máquina de Moisés, essa atualização já foi feita.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py demonstracao
+pnpm.cmd run build
 ```
 
 2. No primeiro acesso, defina uma senha diferente para cada perfil. Digite duas vezes em cada comando. É normal não aparecer nenhum caractere na tela. As contas de demonstração foram criadas sem senha utilizável e não há senha padrão.
@@ -37,13 +45,16 @@ Para encerrar, pressione Ctrl+C na janela do servidor iniciado por você. Se ini
 
 ## Roteiro de validação
 
-- Entre como professor. Confira os indicadores pessoais e o atalho da próxima reserva. Abra Laboratórios, expanda os recursos e consulte a agenda do LAB 01. Na carga deste computador, selecione 19/12/2026. Há uma aprovação às 08h, uma pendência às 14h e uma manutenção às 18h. A semana seguinte também contém exemplos.
-- Filtre por data, turno e laboratório. Use Tab e Enter para abrir um bloco e Esc para fechar. No celular, deslize a grade na horizontal. A agenda é de consulta. Troque o tema no cabeçalho. A preferência vale durante a sessão da aba.
+- Entre como José Neto (prof.demo). Em Agenda, escolha uma data futura de segunda a sábado dentro do período letivo. Abra um horário disponível e clique em Reservar horário. Também é possível começar em Nova reserva.
+- Selecione dois horários livres, avance, escolha uma disciplina aprovada e informe turma e atividade fictícias. Confira o resumo e envie. Acompanhe o pedido em Agenda → Minhas reservas. Os blocos pendentes já ocupam a agenda.
+- Entre como Mike (coord.demo). Em Agenda → Analisar reservas, filtre pelo professor ou data. Aprove um bloco e recuse o outro com motivo. Revise e confirme. Confira a liberação do horário recusado na agenda. Volte como professor para ver o aprovado em Atuais e o motivo em Histórico.
+- Em Agenda → Períodos e limites, a coordenação pode cadastrar períodos e datas indisponíveis e configurar os limites iniciais de 6 blocos e 30 dias. Reservas válidas da própria coordenação são aprovadas automaticamente.
+- Filtre a agenda por data, turno e laboratório. Use Tab e Enter para abrir um bloco e Esc para fechar. No celular, deslize a grade na horizontal. Troque o tema no cabeçalho. A preferência vale durante a sessão da aba.
 - Saia e solicite um cadastro com e-mail fictício terminado em @campus.example. Selecione duas disciplinas. Tente entrar enquanto aguarda análise.
 - Entre como coordenador, abra Cadastros, aprove a conta e uma disciplina, recuse a outra e confirme. A conta passa a entrar como professor. Somente vínculos aprovados com disciplinas ativas entram na consulta de disciplinas válidas. A recusa de uma conta exige motivo.
 - Em Disciplinas, adicione um código único. Em Laboratórios, crie um laboratório fictício, edite e desative. A desativação é lógica. Laboratórios com ocupações atuais ou futuras ficam protegidos até existir o fluxo de cancelamento com aviso.
 
-A carga também cria docente.demo, três disciplinas, três laboratórios, quatro bloqueios e doze reservas nos quatro próximos dias de segunda a sábado. É uma carga única. Repetir demonstracao mantém as alterações e as datas. Após essas datas, filtre pela semana original. Os exemplos conservam o estado gravado até a implementação da automação de estados.
+A carga também cria docente.demo, três disciplinas, três laboratórios, quatro bloqueios e doze reservas nos quatro próximos dias de segunda a sábado. Repetir demonstracao mantém as alterações e as datas. Após essas datas, filtre pela semana original. Ao abrir o início, a agenda ou as listas de reservas, o servidor expira pendências com mais de 20 minutos de atraso e conclui aprovações encerradas. Para atualizar manualmente, execute `manage.py atualizar_reservas` com o Python do projeto. Ainda não há tarefa agendada em segundo plano. Os eventos ficam registrados até a integração com as notificações de Augusto.
 
 ## Reproduzir em uma pasta nova
 
@@ -77,7 +88,7 @@ pnpm.cmd run build
 .\.venv\Scripts\python.exe manage.py check
 .\.venv\Scripts\python.exe manage.py makemigrations --check
 .\.venv\Scripts\python.exe manage.py test
-.\.venv\Scripts\python.exe manage.py test verificacoes.interface
+.\.venv\Scripts\python.exe manage.py test verificacoes.interface verificacoes.avulsas
 ```
 
 ## Organização
@@ -85,7 +96,7 @@ pnpm.cmd run build
 - config configura Django e rotas. usuarios concentra autenticação, análise de cadastro e disciplinas. laboratorios trata o catálogo. reservas armazena blocos e monta a agenda. dashboard agrega os indicadores disponíveis.
 - templates e static contêm a interface. frontend compila e copia dependências locais. O ambiente, os dados, as capturas e os arquivos gerados ficam fora do Git.
 - [Planejamento](PROMPT_MESTRE.md), [escopo](docs/01_ESCOPO.md), [Sprint 1](docs/09_SPRINT_1.md), [critérios](docs/11_TESTES_BDD.md), [progresso](docs/13_PROGRESSO.md), [decisões abertas](docs/14_DECISOES_PENDENTES.md) e [modelo de dados do incremento](docs/15_DADOS_SPRINT_1.md).
-- Equipe acadêmica informada no planejamento inicial em [08](docs/08_PRODUCT_BACKLOG.md). A implementação da Sprint 2 aguarda o sinal de início de Moisés.
+- Equipe acadêmica informada no planejamento inicial em [08](docs/08_PRODUCT_BACKLOG.md). Divisão da Sprint 2 nos documentos de [Moisés](docs/PROMPT_SPRINT_2_MOISES.md) e [Augusto](docs/PROMPT_SPRINT_2_AUGUSTO.md). Consulte o progresso para o estado atual.
 
 ## Encerramento manual da sessão preparada pelo Codex
 

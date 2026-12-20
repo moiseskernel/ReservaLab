@@ -9,7 +9,9 @@ from django.utils import timezone
 from django.views.decorators.http import require_safe
 
 from laboratorios.models import Laboratorio
-from .models import Ocupacao
+from .models import Ocupacao, Reserva
+from .prazos import reconciliar
+from .servicos import impedimento, limites
 
 
 class Filtros(forms.Form):
@@ -33,27 +35,37 @@ def montar_grade(laboratorio, segunda, inicio, fim, agora):
     registros = Ocupacao.objects.filter(
         laboratorio=laboratorio, data__range=(segunda, segunda + timedelta(days=5)),
         hora_inicio__gte=time(inicio), hora_inicio__lt=time(fim),
-    ).select_related("reserva__solicitacao__usuario", "reserva__solicitacao__disciplina", "bloqueio")
+    ).select_related("reserva__solicitacao", "bloqueio")
     ocupados = {(item.data, item.hora_inicio.hour): item for item in registros}
+    concluidas = Reserva.objects.filter(
+        laboratorio=laboratorio, data__range=(segunda, segunda + timedelta(days=5)), status="concluido",
+    ).select_related("solicitacao")
+    anteriores = {(r.data, r.hora_inicio.hour): r for r in concluidas}
+    configuracao = limites()
     for indice in range(6):
         dia = segunda + timedelta(days=indice)
+        motivo = impedimento(dia, agora.date(), configuracao)
         for hora in range(inicio, fim):
             momento = datetime.combine(dia, time(hora))
             item = ocupados.get((dia, hora))
+            reserva = item.reserva if item else anteriores.get((dia, hora))
             detalhes = {}
             estado = "disponivel"
             if item and item.bloqueio_id:
                 estado = "bloqueado"
                 detalhes = {"Motivo": item.bloqueio.justificativa}
-            elif item:
-                pedido = item.reserva.solicitacao
-                estado = item.reserva.status
-                detalhes = {"Professor": pedido.usuario.nome_completo,
-                            "Disciplina": pedido.disciplina.nome, "Turma": pedido.turma,
+            elif reserva:
+                pedido = reserva.solicitacao
+                estado = reserva.status
+                detalhes = {"Professor": pedido.nome_professor,
+                            "Disciplina": pedido.nome_disciplina, "Turma": pedido.turma,
                             "Atividade": pedido.descricao_atividade}
+            elif motivo:
+                detalhes = {"Calendário": motivo}
             yield {
                 "start": momento.isoformat(), "end": (momento + timedelta(hours=1)).isoformat(),
                 "estado": estado, "detalhes": detalhes, "passado": timezone.make_aware(momento) < agora,
+                "impedimento": motivo,
                 "horario": f"{dia:%d/%m/%Y} · {hora:02}:00 – {hora+1:02}:00",
             }
 
@@ -61,6 +73,7 @@ def montar_grade(laboratorio, segunda, inicio, fim, agora):
 @login_required
 @require_safe
 def agenda(request):
+    reconciliar()
     agora = timezone.localtime()
     primeiro = Laboratorio.objects.filter(ativo=True).first()
     contexto = {"titulo": "Agenda"}
@@ -86,7 +99,8 @@ def agenda(request):
                 proxima=parametros(segunda + timedelta(days=7)), hoje=parametros(agora.date()),
                 calendario={
                     "segunda": segunda.isoformat(), "hoje": agora.date().isoformat(),
-                    "laboratorio": str(lab), "inicio": f"{inicio:02}:00", "fim": f"{fim:02}:00",
+                    "laboratorio": str(lab), "codigo": lab.pk,
+                    "inicio": f"{inicio:02}:00", "fim": f"{fim:02}:00",
                     "blocos": list(montar_grade(lab, segunda, inicio, fim, agora)),
                 },
             )

@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load static %}
+{% block scripts %}
+<link rel="stylesheet" href="{% static 'reservas.css' %}">
+<script defer src="{% static 'nova_reserva.js' %}"></script>
+{% endblock %}
+{% block conteudo %}
+<div class="reserva-conteudo">
+  <a class="link mb-5" href="{% url 'agenda' %}"><i data-lucide="arrow-left"></i>Agenda</a>
+  <h1>Nova reserva</h1>
+  {% if possui_disciplina %}
+  <ol class="etapas" aria-label="Etapas"><li>1 · Tipo</li><li>2 · Horários</li><li>3 · Confirmar</li></ol>
+  <form method="post" id="pedido" data-limite="{{ configuracao.max_blocos }}" data-inicio="{{ hoje|date:'Y-m-d' }}" data-fim="{{ ultima_data|date:'Y-m-d' }}">
+    {% csrf_token %}
+    {% if atividade.errors or horarios.total_error_count %}
+    <div class="painel mb-4" role="alert"><b>Revise os dados da solicitação.</b>
+    {{ atividade.non_field_errors }}{{ horarios.non_form_errors }}</div>
+    {% endif %}
+    <section class="painel etapa">
+      <h2 tabindex="-1">Tipo de reserva</h2>
+      <div class="tipo">{{ atividade.tipo }}{{ atividade.tipo.errors }}
+        <p>Escolha datas e horários específicos, com até {{ configuracao.max_blocos }} blocos de uma hora por solicitação e antecedência de até {{ configuracao.antecedencia_maxima_dias }} dias.</p>
+      </div>
+      <p>Solicitante · <b>{{ user.nome_completo }}</b></p>
+      <div class="rodape-etapa"><button class="primario" type="button" data-avancar>Escolher horários <i data-lucide="arrow-right"></i></button></div>
+    </section>
+    <section class="painel etapa">
+      <h2 tabindex="-1">Laboratórios e horários</h2>
+      <p class="mt-2">Marque o início de cada bloco. Adicione outra seleção para mudar de dia ou laboratório.</p>
+      {{ horarios.management_form }}
+      <div id="selecoes">{% for linha in horarios %}{% include "reservas/selecao.html" %}{% endfor %}</div>
+      <template id="nova-selecao">{% include "reservas/selecao.html" with linha=horarios.empty_form %}</template>
+      <button class="secundario mt-4" type="button" id="adicionar">+ Outra seleção</button>
+      <p id="contagem" class="mt-4" role="status" tabindex="-1"></p>
+      <div class="rodape-etapa"><button class="secundario" type="button" data-voltar>Voltar</button><button class="primario" type="button" data-avancar>Continuar</button></div>
+    </section>
+    <section class="painel etapa">
+      <h2 tabindex="-1">Dados da atividade</h2>
+      <div class="campos">
+        <div class="dupla">
+          <div>{{ atividade.disciplina.as_field_group }}</div><div>{{ atividade.turma.as_field_group }}</div>
+        </div>
+        <div>{{ atividade.descricao_atividade.as_field_group }}</div>
+        <div>{{ atividade.justificativa_dois_labs.as_field_group }}</div>
+      </div>
+      <div class="resumo"><b>Confira os horários</b><ul id="resumo"></ul></div>
+      <p>{% if user.coordenador %}Horários válidos serão aprovados automaticamente.{% else %}A coordenação avaliará os horários solicitados.{% endif %}</p>
+      <div class="rodape-etapa">
+        <button class="secundario" type="button" data-voltar>Voltar</button>
+        <button class="primario" type="submit">{% if user.coordenador %}Confirmar reserva{% else %}Enviar solicitação{% endif %}</button>
+      </div>
+    </section>
+  </form>
+  {% else %}<p class="painel mt-6">Você precisa de uma disciplina ativa e aprovada para reservar. Consulte a coordenação.</p>{% endif %}
+</div>
+{% endblock %}
