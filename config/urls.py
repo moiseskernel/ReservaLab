@@ -1,13 +1,15 @@
 from django.urls import path
 
 from dashboard.views import inicio
-from laboratorios import views as labs
-from reservas import telas
+from laboratorios import impacto, views as labs
+from reservas import acoes, telas
 from reservas.prazos import atualizar_antes_de_consultar
 from reservas.views import agenda
 from usuarios import views as contas
 
 urlpatterns = [
+    path("reservas/<int:pk>/editar/", acoes.alterar, {"acao": "editar"}, name="editar_reserva"),
+    path("reservas/<int:pk>/cancelar/", acoes.alterar, {"acao": "cancelar"}, name="cancelar_reserva"),
     path("reservas/nova/", telas.nova, name="nova_reserva"),
     path("reservas/minhas/", telas.minhas, name="minhas_reservas"),
     path("central/reservas/", telas.central, name="central_reservas"),
@@ -24,5 +26,7 @@ urlpatterns = [
     path("laboratorios/", labs.listar, name="laboratorios"),
     path("laboratorios/novo/", labs.salvar, name="novo_lab"),
     path("laboratorios/<int:pk>/editar/", labs.salvar, name="editar_lab"),
-    path("laboratorios/<int:pk>/desativar/", labs.desativar, name="desativar_lab"),
+    path("laboratorios/<int:pk>/bloqueios/", impacto.gerenciar, name="bloqueios"),
+    path("laboratorios/<int:pk>/liberar/<int:codigo>/", impacto.liberar, name="liberar"),
+    path("laboratorios/<int:pk>/desativar/", impacto.gerenciar, {"desativar": True}, name="desativar_lab"),
 ]

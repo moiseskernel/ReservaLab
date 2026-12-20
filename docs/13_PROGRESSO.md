@@ -90,3 +90,6 @@ Atualização local dos dois nomes verificada com preservação das senhas. Carg
 Moisés autorizou o envio ao GitHub e o preparo do [sinal de início para Augusto](INICIO_SPRINT_2_AUGUSTO.md). Foram publicadas separadamente a base sprint/2 em 9803e80 e a implementação de reservas em moises/reservas-avulsas até 9cab973. A branch da Sprint 1 foi preservada. Não houve PR nem integração.
 
 Augusto parte de 9803e80 em augusto/notificacoes para PB25. O contrato em reservas/eventos.py da entrega 9cab973 está disponível para consulta. Moisés fará o registro global do app e das rotas após receber o commit de Augusto. A revisão cruzada e o teste integrado de entrega de avisos seguem pendentes.
+
+### Frente de Moisés · Gestão de reservas e laboratórios
+PB17–19 em codex/gestao-reservas sobre 34e690e. Edição versionada, cancelamento por bloco, impacto e confirmação de bloqueio, desbloqueio motivado, desativação de laboratório e serviços de apoio à gestão de contas. Atualizadas as duas definições em docs/14 e preparada a estrutura relacional da recorrência. Chart.js 4.5.1 e ReportLab 4.4.10 instalados localmente. Build e 36 testes em MySQL isolado passaram, incluindo titularidade, prazo de 20 minutos e mudança de impacto. Migrações da demonstração e revisão visual conjunta pendentes. Próximo módulo PB20 e PB22.

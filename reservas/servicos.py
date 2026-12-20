@@ -1,4 +1,4 @@
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, time
 
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -38,21 +38,34 @@ def _travar_laboratorios(ids):
     return resultado
 
 
-def validar_horarios(pessoa, itens, agora):
+def validar_horarios(pessoa, itens, agora, periodo=None, ignorar=()):
     """Valida a seleção e informa se a atividade precisa de justificativa."""
     configuracao = limites()
-    if not itens or len(itens) > configuracao.max_blocos:
+    if periodo:
+        if not periodo.ativo or not itens or any(not periodo.inicio <= dia <= periodo.fim for _, dia, _ in itens):
+            raise ValidationError("A programação precisa estar dentro do período letivo ativo.")
+        por_dia = Counter(dia for _, dia, _ in itens)
+        if max(por_dia.values()) > configuracao.max_periodicos:
+            raise ValidationError(f"Escolha até {configuracao.max_periodicos} blocos por dia na programação.")
+    elif not itens or len(itens) > configuracao.max_blocos:
         raise ValidationError(f"Escolha de 1 a {configuracao.max_blocos} blocos por solicitação.")
     if len(set(itens)) != len(itens):
         raise ValidationError("Há um horário repetido para o mesmo laboratório.")
     datas = {dia for _, dia, _ in itens}
+    excecoes = dict(DataIndisponivel.objects.filter(
+        periodo__ativo=True, data__in=datas,
+    ).values_list("data", "descricao"))
     for dia in datas:
-        motivo = impedimento(dia, agora.date(), configuracao)
+        motivo = excecoes.get(dia) if periodo else impedimento(dia, agora.date(), configuracao)
+        if dia.weekday() == 6:
+            motivo = "Domingo"
         if motivo:
             raise ValidationError(f"{dia:%d/%m/%Y} · {motivo}.")
     simultaneos = defaultdict(set)
     ocupados = set()
     ocupacoes = Ocupacao.objects.filter(data__in=datas, hora_inicio__in={hora for _, _, hora in itens})
+    if ignorar:
+        ocupacoes = ocupacoes.exclude(reserva_id__in=ignorar)
     for lab, dia, hora, dono in ocupacoes.values_list(
             "laboratorio_id", "data", "hora_inicio", "reserva__solicitacao__usuario_id"):
         ocupados.add((lab, dia, hora))
@@ -76,7 +89,7 @@ def validar_horarios(pessoa, itens, agora):
     return exige_justificativa
 
 
-def solicitar(pessoa, itens, disciplina, turma, descricao_atividade, justificativa_dois_labs=""):
+def solicitar(pessoa, itens, disciplina, turma, descricao_atividade, justificativa_dois_labs="", *, programacao=None):
     reconciliar()
     try:
         with transaction.atomic():
@@ -93,10 +106,11 @@ def solicitar(pessoa, itens, disciplina, turma, descricao_atividade, justificati
             if not turma.strip() or not descricao_atividade.strip():
                 raise ValidationError("Informe a turma e a atividade.")
             agora = timezone.localtime()
-            if validar_horarios(autor, itens, agora) and not justificativa_dois_labs.strip():
+            periodo = programacao.periodo if programacao else None
+            if validar_horarios(autor, itens, agora, periodo) and not justificativa_dois_labs.strip():
                 raise ValidationError("Justifique o uso de dois laboratórios no mesmo horário.")
             pedido = Solicitacao.objects.create(
-                usuario=autor, disciplina=vinculo.disciplina, nome_professor=autor.nome_completo,
+                programacao=programacao, usuario=autor, disciplina=vinculo.disciplina, nome_professor=autor.nome_completo,
                 nome_disciplina=vinculo.disciplina.nome, turma=turma.strip(),
                 descricao_atividade=descricao_atividade.strip(),
                 justificativa_dois_labs=justificativa_dois_labs.strip(),

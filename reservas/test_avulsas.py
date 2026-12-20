@@ -223,7 +223,7 @@ class Telas(Cenario, TestCase):
     def test_limites_e_calendario(self):
         self.client.force_login(self.coord)
         url = "/calendario-letivo/"
-        dados = {"acao": "limites", "max_blocos": 0, "antecedencia_maxima_dias": 7}
+        dados = {"acao": "limites", "max_blocos": 0, "max_periodicos": 6, "antecedencia_maxima_dias": 7}
         self.assertContains(self.client.post(url, dados), "positivo")
         self.assertRedirects(self.client.post(url, dict(dados, max_blocos=2)), url)
         with self.assertRaisesMessage(ValidationError, "antecedência"):

@@ -14,7 +14,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 from usuarios.views import coordenacao
 from .forms import Atividade, Excecao, FiltrosCentral, FiltrosPessoais, Horarios, Limites, Periodo
 from .models import PeriodoLetivo, Reserva, Solicitacao
-from .prazos import reconciliar
+from .prazos import dentro_do_prazo, inicio, reconciliar
 from .servicos import decidir, limites, solicitar, validar_horarios
 
 
@@ -89,9 +89,13 @@ def minhas(request):
     pagina = Paginator(pedidos, 20).get_page(request.GET.get("pagina"))
     visiveis = set(consulta.filter(solicitacao__in=list(pagina)).values_list("pk", flat=True))
     grupos = []
+    agora = timezone.localtime()
     for pedido in pagina:
         blocos = sorted((bloco for bloco in pedido.reservas.all() if bloco.pk in visiveis),
                         key=lambda bloco: (bloco.data, bloco.hora_inicio, bloco.laboratorio_id))
+        for bloco in blocos:
+            bloco.editavel = not historico and inicio(bloco) >= agora
+            bloco.cancelavel = not historico and dentro_do_prazo(bloco, agora)
         if blocos:
             grupos.append((pedido, blocos))
     return render(request, "reservas/minhas.html", {

@@ -5,12 +5,13 @@ from django import forms
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
 from laboratorios.models import Laboratorio
 from .models import Ocupacao, Reserva
-from .prazos import reconciliar
+from .prazos import dentro_do_prazo, reconciliar
 from .servicos import impedimento, limites
 
 
@@ -31,7 +32,7 @@ class Filtros(forms.Form):
         return valor
 
 
-def montar_grade(laboratorio, segunda, inicio, fim, agora):
+def montar_grade(laboratorio, segunda, inicio, fim, agora, pessoa=None):
     registros = Ocupacao.objects.filter(
         laboratorio=laboratorio, data__range=(segunda, segunda + timedelta(days=5)),
         hora_inicio__gte=time(inicio), hora_inicio__lt=time(fim),
@@ -50,6 +51,7 @@ def montar_grade(laboratorio, segunda, inicio, fim, agora):
             item = ocupados.get((dia, hora))
             reserva = item.reserva if item else anteriores.get((dia, hora))
             detalhes = {}
+            acoes = {}
             estado = "disponivel"
             if item and item.bloqueio_id:
                 estado = "bloqueado"
@@ -57,6 +59,12 @@ def montar_grade(laboratorio, segunda, inicio, fim, agora):
             elif reserva:
                 pedido = reserva.solicitacao
                 estado = reserva.status
+                if pessoa and (pessoa.coordenador or pessoa.pk == pedido.usuario_id) and estado in ("pendente", "aprovado"):
+                    terceiro = pedido.usuario_id != pessoa.pk
+                    if timezone.make_aware(momento) >= agora and not (terceiro and pedido.programacao_id):
+                        acoes["Editar"] = reverse("editar_reserva", args=[reserva.pk])
+                    if dentro_do_prazo(reserva, agora):
+                        acoes["Cancelar"] = reverse("cancelar_reserva", args=[reserva.pk])
                 detalhes = {"Professor": pedido.nome_professor,
                             "Disciplina": pedido.nome_disciplina, "Turma": pedido.turma,
                             "Atividade": pedido.descricao_atividade}
@@ -65,7 +73,7 @@ def montar_grade(laboratorio, segunda, inicio, fim, agora):
             yield {
                 "start": momento.isoformat(), "end": (momento + timedelta(hours=1)).isoformat(),
                 "estado": estado, "detalhes": detalhes, "passado": timezone.make_aware(momento) < agora,
-                "impedimento": motivo,
+                "impedimento": motivo, "acoes": acoes,
                 "horario": f"{dia:%d/%m/%Y} · {hora:02}:00 – {hora+1:02}:00",
             }
 
@@ -101,7 +109,7 @@ def agenda(request):
                     "segunda": segunda.isoformat(), "hoje": agora.date().isoformat(),
                     "laboratorio": str(lab), "codigo": lab.pk,
                     "inicio": f"{inicio:02}:00", "fim": f"{fim:02}:00",
-                    "blocos": list(montar_grade(lab, segunda, inicio, fim, agora)),
+                    "blocos": list(montar_grade(lab, segunda, inicio, fim, agora, request.user)),
                 },
             )
     return render(request, "agenda.html", contexto)

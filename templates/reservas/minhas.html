@@ -15,13 +15,18 @@
 </form>
 {% for pedido, blocos in grupos %}
 <section class="painel mb-4">
-  <small>Solicitação #{{ pedido.pk }} · {{ pedido.estado }}</small>
+  <small>Solicitação #{{ pedido.pk }} · {{ pedido.estado }}{% if pedido.programacao_id %} · Semanal #{{ pedido.programacao_id }}{% endif %}</small>
   <h2 class="mt-2">{{ pedido.nome_disciplina }} · {{ pedido.turma }}</h2>
   <p>{{ pedido.descricao_atividade }}</p>
   {% for bloco in blocos %}<div class="linha">
     <div><b>{{ bloco.nome_laboratorio }}</b>
     <p>{{ bloco.data|date:"d/m/Y" }} · {{ bloco.hora_inicio|time:"H:i" }} – {{ bloco.hora_fim|time:"H:i" }}</p></div>
-    <div><b>{{ bloco.get_status_display }}</b><p>{{ bloco.motivo_recusa }}{{ bloco.motivo_cancelamento }}</p></div>
+    <div><b>{{ bloco.get_status_display }}</b><p>{{ bloco.motivo_recusa }}{{ bloco.motivo_cancelamento }}</p>
+      <div class="acoes">
+      {% if bloco.editavel %}<a class="link" href="{% url 'editar_reserva' bloco.pk %}">Editar</a>{% endif %}
+      {% if bloco.cancelavel %}<a class="link" href="{% url 'cancelar_reserva' bloco.pk %}">Cancelar</a>{% endif %}
+      </div>
+    </div>
   </div>{% endfor %}
 </section>
 {% empty %}<p class="painel">Nenhuma reserva nesta aba.</p>{% endfor %}

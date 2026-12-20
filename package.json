@@ -7,6 +7,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.2.8",
+    "chart.js": "4.5.1",
     "fullcalendar": "6.1.19",
     "lucide": "0.468.0"
   },

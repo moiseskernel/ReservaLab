@@ -18,9 +18,8 @@
       {% url 'agenda' as agenda %}{% if agenda %}<a class="secundario" href="{{ agenda }}?laboratorio={{ lab.pk }}">Ver agenda</a>{% endif %}
       {% if user.coordenador %}
         <a class="link" href="{% url 'editar_lab' lab.pk %}">Editar</a>
-        <form method="post" action="{% url 'desativar_lab' lab.pk %}" data-confirmar="Desativar {{ lab.codigo }} e retirá-lo da lista de ativos? O histórico será mantido.">
-          {% csrf_token %}<button class="link" style="color:var(--alerta)">Desativar</button>
-        </form>
+        <a class="link" href="{% url 'bloqueios' lab.pk %}">Bloqueios</a>
+        <a class="link" style="color:var(--alerta)" href="{% url 'desativar_lab' lab.pk %}">Desativar</a>
       {% endif %}
     </div>
   </article>

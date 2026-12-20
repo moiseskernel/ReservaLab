@@ -10,10 +10,12 @@ from usuarios.models import Disciplina, Usuario
 class Configuracao(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     max_blocos = models.PositiveSmallIntegerField("Máximo de blocos por avulsa", default=6)
+    max_periodicos = models.PositiveSmallIntegerField("Máximo de blocos por dia de uma periódica", default=6)
     antecedencia_maxima_dias = models.PositiveSmallIntegerField("Antecedência máxima em dias", default=30)
 
     class Meta:
         constraints = [
+            models.CheckConstraint(condition=Q(max_periodicos__gt=0), name="limite_periodico_positivo"),
             models.CheckConstraint(
                 condition=Q(id=1, max_blocos__gt=0, antecedencia_maxima_dias__gt=0),
                 name="configuracao_unica_positiva",
@@ -49,7 +51,32 @@ class DataIndisponivel(models.Model):
         ordering = ["data"]
 
 
+class Programacao(models.Model):
+    periodo = models.ForeignKey(PeriodoLetivo, models.PROTECT)
+    inicio = models.DateField()
+    fim = models.DateField()
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=Q(fim__gte=F("inicio")), name="programacao_valida")]
+
+
+class PadraoSemanal(models.Model):
+    programacao = models.ForeignKey(Programacao, models.PROTECT, related_name="padroes")
+    laboratorio = models.ForeignKey(Laboratorio, models.PROTECT)
+    dia_semana = models.PositiveSmallIntegerField()
+    hora_inicio = models.TimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["programacao", "laboratorio", "dia_semana", "hora_inicio"],
+                                    name="padrao_unico"),
+            models.CheckConstraint(condition=Q(dia_semana__lte=5, hora_inicio__in=[time(h) for h in range(7, 22)]),
+                                   name="padrao_valido"),
+        ]
+
+
 class Solicitacao(models.Model):
+    programacao = models.ForeignKey(Programacao, models.PROTECT, null=True, blank=True)
     usuario = models.ForeignKey(Usuario, models.PROTECT)
     disciplina = models.ForeignKey(Disciplina, models.PROTECT)
     turma = models.CharField(max_length=80)
@@ -61,6 +88,8 @@ class Solicitacao(models.Model):
 
     @property
     def estado(self):
+        if self.programacao_id and self.propostas.filter(status="aguardando").exists():
+            return "Aguardando contraproposta"
         estados = {bloco.status for bloco in self.reservas.all()}
         if len(estados) == 1:
             return Reserva.Status(estados.pop()).label
@@ -101,10 +130,15 @@ class Reserva(Bloco):
 
     solicitacao = models.ForeignKey(Solicitacao, models.PROTECT, related_name="reservas")
     status = models.CharField(choices=Status, max_length=10, default=Status.PENDENTE)
+    anterior = models.OneToOneField("self", models.PROTECT, null=True, blank=True, related_name="substituta")
+    cancelada_em = models.DateTimeField(null=True, blank=True)
     motivo_recusa = models.TextField(blank=True)
     motivo_cancelamento = models.TextField(blank=True)
     data_decisao = models.DateTimeField(null=True, blank=True)
     nome_laboratorio = models.CharField(max_length=160, blank=True)
+
+    def __str__(self):
+        return f"{self.nome_laboratorio} · {self.data:%d/%m/%Y} · {self.hora_inicio:%H:%M} – {self.hora_fim:%H:%M}"
 
     class Meta(Bloco.Meta):
         indexes = [models.Index(fields=["data", "laboratorio", "status"])]
@@ -115,6 +149,8 @@ class Bloqueio(models.Model):
     inicio = models.DateTimeField()
     fim = models.DateTimeField()
     justificativa = models.TextField()
+    motivo_desbloqueio = models.TextField(blank=True)
+    liberado_em = models.DateTimeField(null=True, blank=True)
     ativo = models.BooleanField(default=True)
 
     class Meta:
@@ -148,3 +184,30 @@ class EventoReserva(models.Model):
     mensagem = models.TextField()
     criado_em = models.DateTimeField(auto_now_add=True)
     entregue_em = models.DateTimeField(null=True, db_index=True)
+
+class Contraproposta(models.Model):
+    solicitacao = models.ForeignKey(Solicitacao, models.PROTECT, related_name="propostas")
+    substituidos = models.ManyToManyField(Reserva, related_name="ofertas")
+    justificativa = models.TextField()
+    criada_em = models.DateTimeField(auto_now_add=True)
+    prazo = models.DateTimeField(db_index=True)
+    respondida_em = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(default="aguardando", max_length=12, choices=[
+        ("aguardando", "Aguardando"), ("aceita", "Aceita"), ("recusada", "Recusada"),
+        ("expirada", "Expirada"), ("cancelada", "Cancelada"),
+    ])
+
+
+class ItemProposta(Bloco):
+    proposta = models.ForeignKey(Contraproposta, models.PROTECT, related_name="itens")
+    nome_laboratorio = models.CharField(max_length=160)
+
+    class Meta(Bloco.Meta):
+        ordering = ["data", "hora_inicio", "laboratorio_id"]
+        constraints = Bloco.Meta.constraints + [
+            models.UniqueConstraint(fields=["proposta", "laboratorio", "data", "hora_inicio"],
+                                    name="oferta_unica"),
+        ]
+
+    def __str__(self):
+        return f"{self.nome_laboratorio} · {self.data:%d/%m/%Y} · {self.hora_inicio:%H:%M} – {self.hora_fim:%H:%M}"

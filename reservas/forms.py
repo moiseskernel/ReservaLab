@@ -68,9 +68,9 @@ class Atividade(forms.Form):
 class Limites(forms.ModelForm):
     class Meta:
         model = Configuracao
-        fields = ["max_blocos", "antecedencia_maxima_dias"]
+        fields = ["max_blocos", "antecedencia_maxima_dias", "max_periodicos"]
         widgets = {campo: forms.NumberInput(attrs={"min": 1})
-                   for campo in ("max_blocos", "antecedencia_maxima_dias")}
+                   for campo in ("max_blocos", "antecedencia_maxima_dias", "max_periodicos")}
 
     def clean(self):
         dados = super().clean()

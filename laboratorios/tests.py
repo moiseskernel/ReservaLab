@@ -28,8 +28,9 @@ class Laboratorios(TestCase):
         lab = Laboratorio.objects.get(codigo="LAB 04", ativo=True)
         prefixo = f"/laboratorios/{lab.pk}/"
         self.client.post(prefixo + "editar/", self.dados | {"nome": "Alterado"})
-        self.assertEqual(self.client.get(prefixo + "desativar/").status_code, 405)
-        self.assertRedirects(self.client.post(prefixo + "desativar/"), "/laboratorios/")
+        self.assertEqual(self.client.get(prefixo + "desativar/").status_code, 200)
+        previa = self.client.get(prefixo + "desativar/").context["previa"]
+        self.assertRedirects(self.client.post(prefixo + "desativar/", {"previa": previa}), "/laboratorios/")
         lab.refresh_from_db()
         self.assertFalse(lab.ativo)
         self.assertEqual(lab.nome, "Alterado")

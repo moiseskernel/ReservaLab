@@ -6,7 +6,7 @@
   <div class="grid gap-5">
     {% for chave, form in formularios.items %}
     <section class="painel">
-      <h2>{% if chave == 'limites' %}Reservas avulsas{% elif chave == 'periodo' %}Novo período letivo{% else %}Feriado ou recesso{% endif %}</h2>
+      <h2>{% if chave == 'limites' %}Limites de reserva{% elif chave == 'periodo' %}Novo período letivo{% else %}Feriado ou recesso{% endif %}</h2>
       <form method="post" class="campos" data-confirmar="Confirmar alterações no calendário e nos limites?">
         {% csrf_token %}<input type="hidden" name="acao" value="{{ chave }}">{{ form.as_div }}
         <button class="primario">{% if chave == 'limites' %}Salvar limites{% elif chave == 'periodo' %}Cadastrar período{% else %}Adicionar data{% endif %}</button>

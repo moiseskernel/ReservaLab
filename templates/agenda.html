@@ -46,6 +46,7 @@
   </div>
   <b>{{ calendario.laboratorio }}</b><p id="horario"></p>
   <dl class="mt-5"></dl>
+  <div class="acoes mt-4" id="alteracoes"></div>
   <div id="acao-reserva" hidden><a class="primario" href="{% url 'nova_reserva' %}">Reservar horário</a></div>
 </dialog>
 {% else %}<a class="link" href="{% url 'agenda' %}">Limpar filtros</a>{% endif %}

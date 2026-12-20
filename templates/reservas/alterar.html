@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load static %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'reservas.css' %}">{% endblock %}
+{% block conteudo %}
+<div class="reserva-conteudo">
+<a href="{% url voltar %}" class="link mb-4">← Voltar</a>
+<h1>{{ titulo }}</h1>
+<p class="mt-2">{{ pedido.nome_professor }} · {{ pedido.nome_disciplina }} · {{ pedido.turma }}</p>
+{% if programacao %}
+<div class="acoes mt-5">
+{% for valor,nome in opcoes %}<a class="{% if valor == escopo %}primario{% else %}secundario{% endif %}" href="?escopo={{ valor }}">{{ nome }}</a>{% endfor %}
+</div>
+{% endif %}
+<div class="resumo">
+<b>{{ afetados|length }} bloco{{ afetados|length|pluralize }} nesta alteração</b>
+{% for item in afetados %}<p>{{ item }} · {{ item.get_status_display }}</p>{% endfor %}
+</div>
+{% if edicao %}
+<p>{% if user.coordenador %}A situação da reserva será mantida.{% else %}O novo horário ficará pendente de aprovação.{% endif %} O registro anterior continuará no histórico.</p>
+{% else %}
+<p>Somente os horários listados serão liberados. O prazo termina 20 minutos após o início de cada bloco.</p>
+{% endif %}
+<form method="post" class="painel campos" data-confirmar="Confirmar a alteração de {{ afetados|length }} bloco{{ afetados|length|pluralize }}?">
+{% csrf_token %}<input type="hidden" name="previa" value="{{ previa }}">
+{{ form.as_div }}
+<button class="primario">{% if edicao %}Salvar alterações{% else %}Confirmar cancelamento{% endif %}</button>
+</form>
+</div>
+{% endblock %}

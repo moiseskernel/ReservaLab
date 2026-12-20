@@ -29,6 +29,15 @@ function detalhes(bloco) {
   link.search = new URLSearchParams({
     laboratorio: dados.codigo, data: bloco.start.slice(0, 10), hora: Number(bloco.start.slice(11, 13)),
   })
+  const alteracoes = caixa.querySelector('#alteracoes')
+  alteracoes.replaceChildren()
+  for (const [texto, caminho] of Object.entries(bloco.acoes)) {
+    const destino = document.createElement('a')
+    destino.className = 'secundario'
+    destino.href = caminho
+    destino.textContent = texto
+    alteracoes.append(destino)
+  }
   caixa.showModal()
 }
 

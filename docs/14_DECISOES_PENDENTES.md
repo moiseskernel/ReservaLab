@@ -29,8 +29,8 @@ Estas definições prevalecem sobre as propostas anteriores nos documentos de pl
 - Confirmar o domínio com a instituição antes de uso institucional. Manter o ambiente de testes com dados fictícios.
 - Definir o processo de substituição do coordenador único. Manter o provisionamento individual e o acesso restrito.
 - Na recuperação, combinar o canal privado concreto de entrega do link. O prazo e o uso único já foram aprovados.
-- Detalhar as transições em edições administrativas de reservas próprias e de terceiros, respeitando as regras aprovadas de autorização e histórico.
-- Aplicar o limite por ocorrência na recorrência. Se o valor numérico precisar de configuração própria, alinhar com Moisés antes de fixá-lo. O valor de seis blocos foi aprovado para avulsas.
+- Moisés confirmou que uma edição administrativa de avulsa de terceiro mantém o estado anterior (aprovada ou pendente) e avisa o professor. As próprias da coordenação são aprovadas automaticamente.
+- Moisés definiu limite independente para reservas periódicas, inicialmente 6 blocos por dia, configurável pela coordenação.
 - Nas contrapropostas, preservar os blocos não substituídos e impedir reservas automáticas em caso de conflito. Alinhar eventuais detalhes de nova análise quando necessários.
 
 ## Critérios para execução

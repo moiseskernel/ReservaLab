@@ -95,6 +95,7 @@ class Interface(StaticLiveServerTestCase):
                 revisar("coordenacao")
                 abrir("/laboratorios/")
                 pagina.locator("text=Desativar").first.click()
+                pagina.click("text=Confirmar desativação")
                 pagina.wait_for_selector("#confirmar[open]")
                 pagina.keyboard.press("Escape")
                 self.assertFalse(pagina.is_visible("#confirmar"))
