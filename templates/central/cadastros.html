@@ -1,15 +1,26 @@
 {% extends "central/base.html" %}
 {% block conteudo_aba %}
 <div class="flex flex-wrap items-end justify-between gap-4">
-  <div><h2>Cadastros de professores</h2><p>Solicitações aguardando análise.</p></div>
-  <span class="selo">{{ pessoas|length }} pendente{{ pessoas|length|pluralize }}</span>
+  <div><h2>Gestão de professores</h2><p>Pesquise contas, acompanhe situações e abra os detalhes.</p></div>
+  <span class="selo">{{ pessoas|length }} resultado{{ pessoas|length|pluralize }}</span>
 </div>
+<form method="get" class="filtros mt-5">
+  <div><label for="id_q">Buscar professor</label><input id="id_q" name="q" value="{{ busca }}" placeholder="Nome, usuário ou e-mail"></div>
+  <div><label for="id_status">Situação</label><select id="id_status" name="status"><option value="">Todas</option>
+    {% for valor, rotulo in estados %}<option value="{{ valor }}" {% if situacao == valor %}selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+  </select></div><button class="primario">Filtrar</button>
+</form>
 <div class="painel mt-5">
   {% for pessoa in pessoas %}
-  <a class="linha" href="{% url 'analisar' pessoa.pk %}">
-    <span><b>{{ pessoa.nome_completo }}</b><small>{{ pessoa.email }} · Solicitado em {{ pessoa.date_joined|date:"d/m/Y H:i" }}</small></span>
-    <span class="link">Analisar <i data-lucide="chevron-right"></i></span>
-  </a>
-  {% empty %}<p>Nenhum cadastro aguardando análise.</p>{% endfor %}
+  <article class="linha">
+    <a class="link" href="/central/professores/{{ pessoa.pk }}/"><span><b>{{ pessoa.nome_completo }}</b>
+      <small>{{ pessoa.username }} · {{ pessoa.email }} · {{ pessoa.get_status_display }}</small></span>
+    </a>
+    <div class="acoes">
+      {% if pessoa.status == 'pendente' %}<a class="secundario" href="{% url 'analisar' pessoa.pk %}">Analisar cadastro</a>{% endif %}
+      <a class="link" href="/central/professores/{{ pessoa.pk }}/">Detalhes <i data-lucide="chevron-right"></i></a>
+    </div>
+  </article>
+  {% empty %}<p>Nenhum professor encontrado.</p>{% endfor %}
 </div>
 {% endblock %}

@@ -1,0 +1,18 @@
+{% extends "central/base.html" %}
+{% block conteudo_aba %}
+<div class="flex flex-wrap items-start justify-between gap-4">
+  <div><h2>{{ pessoa.nome_completo }}</h2><p>{{ pessoa.username }} · {{ pessoa.email }}</p>
+    <p class="mt-2">Situação · {{ pessoa.get_status_display }}</p></div>
+  {% if pessoa.status == 'ativa' %}<a class="secundario" href="/central/professores/{{ pessoa.pk }}/desativar/">Desativar professor</a>{% endif %}
+  {% if pessoa.status == 'pendente' %}<a class="primario" href="{% url 'analisar' pessoa.pk %}">Analisar cadastro</a>{% endif %}
+</div>
+{% if pessoa.motivo_desativacao %}<p class="painel mt-5">Desativada em {{ pessoa.desativado_em|date:"d/m/Y H:i" }} · {{ pessoa.motivo_desativacao }}</p>{% endif %}
+<section class="painel mt-5">
+  <h3 class="font-semibold">Disciplinas e pedidos</h3>
+  {% for vinculo in pessoa.vinculos.all %}<div class="linha"><span>{{ vinculo.disciplina.nome }}<small>{{ vinculo.disciplina.codigo }}</small></span><span>{{ vinculo.get_status_display }}</span></div>{% empty %}<p class="mt-3">Nenhum vínculo cadastrado.</p>{% endfor %}
+</section>
+<section class="painel mt-5">
+  <h3 class="font-semibold">Histórico de pedidos de disciplina</h3>
+  {% for pedido in pessoa.pedidos_disciplinas.all %}<div class="linha"><span>{{ pedido.get_tipo_display }} · {{ pedido.disciplina.nome }}<small>{{ pedido.solicitado_em|date:"d/m/Y H:i" }}{% if pedido.motivo %} · {{ pedido.motivo }}{% endif %}</small></span><span>{{ pedido.get_status_display }}</span></div>{% empty %}<p class="mt-3">Nenhum pedido registrado.</p>{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "central/base.html" %}
+{% block conteudo_aba %}
+<section class="painel max-w-2xl">
+  <h2>{{ pedido.get_tipo_display }} · {{ pedido.professor.nome_completo }}</h2>
+  <p>{{ pedido.disciplina.nome }} · {{ pedido.disciplina.codigo }}</p>
+  {% if erro %}<p class="mt-4" role="alert">{{ erro }}</p>{% endif %}
+  <form method="post" class="campos">{% csrf_token %}{{ form.as_div }}
+    <button class="primario">Registrar decisão</button>
+  </form>
+</section>
+{% endblock %}

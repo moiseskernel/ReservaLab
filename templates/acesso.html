@@ -23,6 +23,7 @@
       <form method="post" class="campos">{% csrf_token %}{{ form.as_div }}
         <button class="primario">{% if cadastro %}Solicitar cadastro{% else %}Entrar{% endif %}<i data-lucide="arrow-right"></i></button>
       </form>
+      {% if not cadastro and perfil == 'Professor' %}<a class="link mt-4" href="/recuperar-senha/">Esqueci minha senha</a>{% endif %}
     {% else %}
       <h2>Boas-vindas</h2>
       <p>Escolha seu perfil para acessar o ReservaLab.</p>

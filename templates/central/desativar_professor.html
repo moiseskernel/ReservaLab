@@ -1,0 +1,15 @@
+{% extends "central/base.html" %}
+{% block conteudo_aba %}
+<section class="painel max-w-3xl">
+  <h2>Desativar {{ pessoa.nome_completo }}?</h2>
+  <p class="mt-3">Confira o impacto. As reservas futuras elegíveis serão canceladas e o histórico permanecerá disponível.</p>
+  {% if erro %}<p class="painel mt-4" role="alert">{{ erro }}</p>{% endif %}
+  <h3 class="mt-5 font-semibold">Reservas futuras afetadas · {{ blocos|length }}</h3>
+  {% for bloco in blocos %}<p class="linha">{{ bloco.nome_laboratorio }} · {{ bloco.data|date:"d/m/Y" }} · {{ bloco.hora_inicio|time:"H:i" }} · {{ bloco.get_status_display }}</p>{% empty %}<p class="mt-3">Nenhuma reserva futura elegível será cancelada.</p>{% endfor %}
+  <form method="post" class="campos mt-5" data-confirmar="Desativar esta conta e cancelar as reservas listadas?">
+    {% csrf_token %}<input type="hidden" name="previa" value="{{ previa }}">
+    <div><label for="id_motivo">Motivo da desativação</label><textarea id="id_motivo" name="motivo" required></textarea></div>
+    <button class="primario">Confirmar desativação</button>
+  </form>
+</section>
+{% endblock %}

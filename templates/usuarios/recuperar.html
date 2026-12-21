@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block pagina %}
+<main class="acesso"><section class="apresentacao"><strong class="marca">ReservaLab</strong><div class="chamada"><h1>Recuperação de senha</h1><p>O pedido precisa de autorização da coordenação.</p></div></section>
+<section class="entrada"><div><a class="link mb-5" href="{% url 'acesso' %}">Voltar ao acesso</a><h2>Solicitar recuperação</h2>
+{% if enviado %}<p role="status">Se os dados corresponderem a uma conta ativa, a coordenação receberá o pedido.</p>
+{% else %}<p>Informe usuário e e-mail. A resposta não revela se uma conta existe.</p><form method="post" class="campos">{% csrf_token %}{{ form.as_div }}<button class="primario">Enviar pedido</button></form>{% endif %}
+</div></section></main>
+{% endblock %}

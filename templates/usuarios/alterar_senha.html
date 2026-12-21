@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="painel max-w-xl mx-auto">
+  <a class="link mb-5" href="{% url 'perfil' %}">Voltar ao perfil</a>
+  <h1>Alterar senha</h1>
+  <form method="post" class="campos mt-5">{% csrf_token %}{{ form.as_div }}<button class="primario">Salvar nova senha</button></form>
+</section>
+{% endblock %}

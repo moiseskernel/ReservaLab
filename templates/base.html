@@ -23,6 +23,7 @@
     <small>IFPI · Campus Angical</small>
     <nav aria-label="Principal">
       <a href="{% url 'inicio' %}"><i data-lucide="layout-dashboard"></i>Início</a>
+      <a href="/perfil/"><i data-lucide="user-round"></i>Meu perfil</a>
       {% url 'agenda' as agenda %}{% if agenda %}<a href="{{ agenda }}"><i data-lucide="calendar-days"></i>Agenda</a>{% endif %}
       {% url 'laboratorios' as labs %}{% if labs %}<a href="{{ labs }}"><i data-lucide="monitor"></i>Laboratórios</a>{% endif %}
       {% if user.coordenador %}

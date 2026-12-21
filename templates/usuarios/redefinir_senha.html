@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block pagina %}
+<main class="acesso"><section class="apresentacao"><strong class="marca">ReservaLab</strong><div class="chamada"><h1>Redefinir senha</h1><p>Use o link autorizado pela coordenação.</p></div></section>
+<section class="entrada"><div><h2>Nova senha</h2>
+{% if valido %}<form method="post" class="campos">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}">{{ form.as_div }}<button class="primario">Redefinir senha</button></form>
+{% else %}<p role="alert">Este link é inválido, já foi usado ou expirou. Solicite nova autorização à coordenação.</p>{% endif %}
+</div></section></main>
+{% endblock %}

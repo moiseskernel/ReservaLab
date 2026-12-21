@@ -21,6 +21,8 @@ class Usuario(AbstractUser):
     status = models.CharField(max_length=12, choices=Status, default=Status.PENDENTE)
     motivo_recusa = models.TextField(blank=True)
     data_decisao = models.DateTimeField(null=True, blank=True)
+    desativado_em = models.DateTimeField(null=True, blank=True)
+    motivo_desativacao = models.TextField(blank=True)
     tema = models.CharField(max_length=6, default="claro", choices=[("claro", "Claro"), ("escuro", "Escuro")])
     REQUIRED_FIELDS = ["email", "nome_completo"]
 
@@ -82,14 +84,66 @@ class Vinculo(models.Model):
         PENDENTE = "pendente", "Pendente"
         APROVADO = "aprovado", "Aprovado"
         RECUSADO = "recusado", "Recusado"
+        RETIRADO = "retirado", "Retirado"
 
     usuario = models.ForeignKey(Usuario, models.PROTECT, related_name="vinculos")
     disciplina = models.ForeignKey(Disciplina, models.PROTECT, related_name="vinculos")
     status = models.CharField(max_length=10, choices=Status, default=Status.PENDENTE)
     data_pedido = models.DateTimeField(auto_now_add=True)
     data_decisao = models.DateTimeField(null=True, blank=True)
+    retirado_em = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["usuario", "disciplina"], name="vinculo_unico")
         ]
+
+
+class PedidoDisciplina(models.Model):
+    class Tipo(models.TextChoices):
+        INCLUSAO = "inclusao", "Inclusão"
+        RETIRADA = "retirada", "Retirada"
+
+    class Status(models.TextChoices):
+        PENDENTE = "pendente", "Pendente"
+        APROVADO = "aprovado", "Aprovado"
+        RECUSADO = "recusado", "Recusado"
+
+    professor = models.ForeignKey(Usuario, models.PROTECT, related_name="pedidos_disciplinas")
+    disciplina = models.ForeignKey(Disciplina, models.PROTECT, related_name="pedidos")
+    tipo = models.CharField(max_length=10, choices=Tipo)
+    status = models.CharField(max_length=10, choices=Status, default=Status.PENDENTE)
+    solicitado_em = models.DateTimeField(auto_now_add=True)
+    decidido_em = models.DateTimeField(null=True, blank=True)
+    decidido_por = models.ForeignKey(
+        Usuario, models.PROTECT, null=True, blank=True, related_name="decisoes_disciplinas",
+    )
+    motivo = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["-solicitado_em", "-pk"]
+        indexes = [models.Index(fields=["status", "tipo", "-solicitado_em"])]
+
+
+class PedidoRecuperacaoSenha(models.Model):
+    class Status(models.TextChoices):
+        PENDENTE = "pendente", "Pendente"
+        AUTORIZADO = "autorizado", "Autorizado"
+        USADO = "usado", "Usado"
+        RECUSADO = "recusado", "Recusado"
+        EXPIRADO = "expirado", "Expirado"
+
+    professor = models.ForeignKey(Usuario, models.PROTECT, related_name="pedidos_recuperacao")
+    status = models.CharField(max_length=12, choices=Status, default=Status.PENDENTE)
+    solicitado_em = models.DateTimeField(auto_now_add=True)
+    autorizado_em = models.DateTimeField(null=True, blank=True)
+    autorizado_por = models.ForeignKey(
+        Usuario, models.PROTECT, null=True, blank=True, related_name="recuperacoes_autorizadas",
+    )
+    expira_em = models.DateTimeField(null=True, blank=True)
+    token_hash = models.CharField(max_length=64, blank=True)
+    consumido_em = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-solicitado_em", "-pk"]
+        indexes = [models.Index(fields=["status", "-solicitado_em"])]

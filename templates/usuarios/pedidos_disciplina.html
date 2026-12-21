@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="painel max-w-xl mx-auto">
+  <a class="link mb-5" href="{% url 'perfil' %}">Voltar ao perfil</a>
+  <h1>Pedir disciplina</h1>
+  <form method="post" class="campos mt-5">{% csrf_token %}{{ form.as_div }}<button class="primario">Enviar pedido</button></form>
+  <h2 class="mt-6">Histórico</h2>
+  {% for pedido in pedidos %}<div class="linha">{{ pedido.get_tipo_display }} · {{ pedido.disciplina.nome }}<span>{{ pedido.get_status_display }}</span></div>{% empty %}<p>Nenhum pedido.</p>{% endfor %}
+</section>
+{% endblock %}

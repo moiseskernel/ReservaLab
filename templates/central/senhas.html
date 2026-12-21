@@ -2,8 +2,22 @@
 {% block conteudo_aba %}
 <section class="painel max-w-3xl">
   <h2>Recuperação de senha</h2>
-  <p class="mt-3">Use esta área para autorizar uma solicitação e entregar ao professor um link temporário pelo canal privado combinado.</p>
-  <p class="mt-3">A coordenação nunca consulta nem recebe a senha atual do professor.</p>
-  {% block conteudo_senhas %}{% endblock %}
+  <p class="mt-3">A coordenação autoriza a recuperação e entrega o link temporário ao professor por um canal privado. O link expira em 30 minutos e pode ser usado uma única vez.</p>
+  <h3 class="mt-6 font-semibold">Pedidos aguardando autorização</h3>
+  {% for pedido in pedidos %}
+  <div class="linha">
+    <span><b>{{ pedido.professor.nome_completo }}</b><small>{{ pedido.professor.email }} · {{ pedido.solicitado_em|date:"d/m/Y H:i" }}</small></span>
+    <form method="post" action="/central/recuperacoes/{{ pedido.pk }}/autorizar/" data-confirmar="Gerar link temporário de recuperação para {{ pedido.professor.nome_completo }}?">
+      {% csrf_token %}<button class="primario">Autorizar e gerar link</button>
+    </form>
+  </div>
+  {% empty %}<p class="mt-3">Nenhuma solicitação pendente.</p>{% endfor %}
+  {% if link_temporario %}
+  <div class="painel mt-6" role="status">
+    <h3>Link de uso único para {{ professor_autorizado.nome_completo }}</h3>
+    <p class="mt-2">Copie e envie pelo canal privado combinado. Esta tela não armazena o link.</p>
+    <a class="link break-all" href="{{ link_temporario }}" rel="noreferrer">{{ link_temporario }}</a>
+  </div>
+  {% endif %}
 </section>
 {% endblock %}

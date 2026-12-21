@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Meu perfil</h1>
+<div class="grid gap-6 lg:grid-cols-2 mt-6 items-start">
+  <section class="painel">
+    <h2>Dados da conta</h2>
+    <form method="post" class="campos">{% csrf_token %}{{ form.as_div }}
+      <p>Para trocar o e-mail, confirme a senha atual e use o domínio institucional configurado.</p>
+      <button class="primario">Salvar perfil</button>
+    </form>
+    <a class="secundario mt-5" href="{% url 'alterar_senha' %}">Alterar senha</a>
+  </section>
+  <section class="painel">
+    <h2>Disciplinas</h2>
+    <a class="primario mt-4" href="{% url 'pedir_disciplina' %}">Pedir inclusão ou retirada</a>
+    {% for vinculo in user.vinculos.all %}<div class="linha">{{ vinculo.disciplina.nome }}<span>{{ vinculo.get_status_display }}</span></div>{% empty %}<p class="mt-4">Nenhum vínculo registrado.</p>{% endfor %}
+    <h3 class="mt-5 font-semibold">Histórico dos pedidos</h3>
+    {% for pedido in pedidos %}<div class="linha">{{ pedido.get_tipo_display }} · {{ pedido.disciplina.nome }}<span>{{ pedido.get_status_display }}</span></div>{% empty %}<p>Nenhum pedido enviado.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

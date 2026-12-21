@@ -5,10 +5,10 @@
   <p>Analise cadastros, disciplinas, senhas e reservas em áreas separadas.</p>
 </div>
 <nav class="abas-central" aria-label="Abas da central">
-  <a {% if aba_ativa == 'reservas' %}aria-current="page"{% endif %} href="{% url 'central_reservas' %}">Reservas</a>
-  <a {% if aba_ativa == 'cadastros' %}aria-current="page"{% endif %} href="{% url 'central_cadastros' %}">Cadastros</a>
-  <a {% if aba_ativa == 'disciplinas' %}aria-current="page"{% endif %} href="{% url 'central_disciplinas' %}">Disciplinas</a>
-  <a {% if aba_ativa == 'senhas' %}aria-current="page"{% endif %} href="{% url 'central_senhas' %}">Senhas</a>
+  <a {% if aba_ativa == 'reservas' %}aria-current="page"{% endif %} href="/central/reservas/">Reservas</a>
+  <a {% if aba_ativa == 'cadastros' %}aria-current="page"{% endif %} href="/central/cadastros/">Cadastros</a>
+  <a {% if aba_ativa == 'disciplinas' %}aria-current="page"{% endif %} href="/central/disciplinas/">Disciplinas</a>
+  <a {% if aba_ativa == 'senhas' %}aria-current="page"{% endif %} href="/central/senhas/">Senhas</a>
 </nav>
 <section class="conteudo-aba" aria-label="{{ titulo }}">
   {% block conteudo_aba %}{% endblock %}

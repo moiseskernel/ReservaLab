@@ -3,7 +3,11 @@
 <div class="grid gap-6 lg:grid-cols-2 items-start">
   <section class="painel">
     <h2>Catálogo ativo</h2>
-    {% for item in disciplinas %}<div class="linha"><b>{{ item.nome }}</b><small>{{ item.codigo }}</small></div>
+    {% for item in disciplinas %}<div class="linha"><span><b>{{ item.nome }}</b><small>{{ item.codigo }}</small></span>
+      <form method="post" action="/central/disciplinas/{{ item.pk }}/desativar/" data-confirmar="Desativar esta disciplina após conferir seus vínculos e reservas futuras?">
+        {% csrf_token %}<button class="link">Desativar</button>
+      </form>
+    </div>
     {% empty %}<p class="mt-4">Catálogo vazio.</p>{% endfor %}
   </section>
   <section class="painel">
@@ -11,4 +15,12 @@
     <form method="post" class="campos">{% csrf_token %}{{ form.as_div }}<button class="primario">Cadastrar disciplina</button></form>
   </section>
 </div>
+<section class="painel mt-6">
+  <h2>Pedidos de inclusão e retirada</h2>
+  {% for pedido in pedidos %}
+    <div class="linha"><span><b>{{ pedido.professor.nome_completo }}</b><small>{{ pedido.get_tipo_display }} · {{ pedido.disciplina.nome }} · {{ pedido.solicitado_em|date:"d/m/Y H:i" }}</small></span>
+      <a class="link" href="/central/pedidos-disciplinas/{{ pedido.pk }}/">Analisar</a>
+    </div>
+  {% empty %}<p class="mt-3">Nenhum pedido pendente.</p>{% endfor %}
+</section>
 {% endblock %}

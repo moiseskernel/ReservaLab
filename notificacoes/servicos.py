@@ -50,6 +50,8 @@ def destino_notificacao(notificacao):
         nome = "cadastros" if coordenador else "inicio"
     elif tipo == "disciplina":
         nome = "disciplinas" if coordenador else "inicio"
+    elif tipo == "recuperacao" and separador and identificador.isdecimal():
+        nome = "central_senhas" if coordenador else "inicio"
     else:
         nome = "inicio"
     return reverse(nome)
