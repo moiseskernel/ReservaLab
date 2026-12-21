@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="cartao max-w-4xl mx-auto">
+  <p class="rotulo">Relatórios</p><h1>{{ titulo }}</h1>
+  <p>Escolha filtros para gerar um PDF com os registros permitidos para seu perfil.</p>
+  <form method="get" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for campo in formulario %}<div><label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}{% for erro in campo.errors %}<p class="erro" role="alert">{{ erro }}</p>{% endfor %}</div>{% endfor %}
+    {% for erro in formulario.non_field_errors %}<p class="erro sm:col-span-2 lg:col-span-3" role="alert">{{ erro }}</p>{% endfor %}
+    <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-3">
+      <button class="primario" type="submit" name="pdf" value="1">Baixar PDF</button>
+      <a class="secundario" href="{% url 'inicio' %}">Voltar ao início</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
