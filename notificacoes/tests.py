@@ -4,6 +4,7 @@ from django.db import transaction
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
+from reservas.models import Solicitacao
 from usuarios.models import Disciplina, Usuario, Vinculo
 
 from .models import Notificacao
@@ -52,12 +53,40 @@ class Notificacoes(TestCase):
         self.assertFalse(Notificacao.objects.filter(chave_ocorrencia="reserva:rollback").exists())
 
     def test_destino_contextual_respeita_papel(self):
-        aviso_professor = self.criar(referencia="solicitacao:9")
-        aviso_coord = self.criar(self.coordenador, "reserva:2", "solicitacao:9")
+        disciplina = Disciplina.objects.create(nome="Redes", codigo="NOTIF-02")
+        propria = Solicitacao.objects.create(
+            usuario=self.coordenador, disciplina=disciplina, turma="COORD-1",
+            descricao_atividade="Aula própria",
+        )
+        alheia = Solicitacao.objects.create(
+            usuario=self.professor, disciplina=disciplina, turma="PROF-1",
+            descricao_atividade="Aula de docente",
+        )
+        aviso_professor = self.criar(referencia=f"solicitacao:{alheia.pk}")
+        aviso_coord_proprio = self.criar(
+            self.coordenador, "reserva:2", f"solicitacao:{propria.pk}",
+        )
+        aviso_coord_alheio = self.criar(
+            self.coordenador, "reserva:3", f"solicitacao:{alheia.pk}",
+        )
         aviso_invalido = self.criar(chave="cadastro:invalido", referencia="https://exemplo.invalid")
         self.assertEqual(destino_notificacao(aviso_professor), reverse("minhas_reservas"))
-        self.assertEqual(destino_notificacao(aviso_coord), reverse("central_reservas"))
+        self.assertEqual(destino_notificacao(aviso_coord_proprio), reverse("minhas_reservas"))
+        self.assertEqual(destino_notificacao(aviso_coord_alheio), reverse("central_reservas"))
         self.assertEqual(destino_notificacao(aviso_invalido), reverse("inicio"))
+
+    def test_destinos_de_reserva_preservam_permissoes_de_papel_e_propriedade(self):
+        disciplina = Disciplina.objects.create(nome="Sistemas", codigo="NOTIF-03")
+        Solicitacao.objects.create(
+            usuario=self.coordenador, disciplina=disciplina, turma="COORD-1",
+            descricao_atividade="Reserva da coordenação",
+        )
+        self.client.force_login(self.coordenador)
+        resposta = self.client.get(reverse("minhas_reservas"))
+        self.assertEqual(resposta.status_code, 200)
+
+        self.client.force_login(self.professor)
+        self.assertEqual(self.client.get(reverse("central_reservas")).status_code, 403)
 
     def test_usuario_ve_somente_suas_notificacoes_e_marca_por_post(self):
         propria = self.criar()

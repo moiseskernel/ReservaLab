@@ -37,7 +37,15 @@ def destino_notificacao(notificacao):
     tipo, separador, identificador = notificacao.referencia.partition(":")
     coordenador = notificacao.destinatario.coordenador
     if tipo == "solicitacao" and separador and identificador.isdecimal():
-        nome = "central_reservas" if coordenador else "minhas_reservas"
+        if coordenador:
+            from reservas.models import Solicitacao
+
+            dono_id = Solicitacao.objects.filter(pk=int(identificador)).values_list(
+                "usuario_id", flat=True,
+            ).first()
+            nome = "minhas_reservas" if dono_id == notificacao.destinatario_id else "central_reservas"
+        else:
+            nome = "minhas_reservas"
     elif tipo == "cadastro":
         nome = "cadastros" if coordenador else "inicio"
     elif tipo == "disciplina":
