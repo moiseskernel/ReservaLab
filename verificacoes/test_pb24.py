@@ -23,7 +23,7 @@ class CentralCoordenacao(TestCase):
         Disciplina.objects.create(nome="Redes de computadores", codigo="PB24-01")
         self.client.force_login(self.coord)
         for nome, texto in [
-            ("central_cadastros", "Cadastros de professores"),
+            ("central_cadastros", "Gestão de professores"),
             ("central_disciplinas", "Redes de computadores"),
             ("central_senhas", "Recuperação de senha"),
         ]:
@@ -35,7 +35,7 @@ class CentralCoordenacao(TestCase):
         resposta = self.client.post(reverse("central_disciplinas"), {
             "nome": "Sistemas operacionais", "codigo": "PB24-02",
         })
-        self.assertRedirects(resposta, reverse("central_disciplinas"))
+        self.assertRedirects(resposta, reverse("disciplinas"))
         self.assertTrue(Disciplina.objects.filter(codigo="PB24-02").exists())
 
         self.client.force_login(self.prof)
