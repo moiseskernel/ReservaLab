@@ -44,6 +44,13 @@ erDiagram
   usuarios_usuario ||--o{ reservas_solicitacao : usuario
   usuarios_disciplina ||--o{ reservas_solicitacao : disciplina
   usuarios_disciplina
+  usuarios_pedidodisciplina
+  usuarios_usuario ||--o{ usuarios_pedidodisciplina : professor
+  usuarios_disciplina ||--o{ usuarios_pedidodisciplina : disciplina
+  usuarios_usuario |o--o{ usuarios_pedidodisciplina : decidido_por
+  usuarios_pedidorecuperacaosenha
+  usuarios_usuario ||--o{ usuarios_pedidorecuperacaosenha : professor
+  usuarios_usuario |o--o{ usuarios_pedidorecuperacaosenha : autorizado_por
   usuarios_usuario
   usuarios_usuario_groups
   usuarios_usuario ||--o{ usuarios_usuario_groups : usuario
@@ -74,10 +81,12 @@ erDiagram
 - **reservas_reserva** (id PK, laboratorio_id FK, data, hora_inicio, solicitacao_id FK, status, anterior_id FK, cancelada_em, motivo_recusa, motivo_cancelamento, data_decisao, nome_laboratorio)
 - **reservas_solicitacao** (id PK, programacao_id FK, usuario_id FK, disciplina_id FK, turma, descricao_atividade, justificativa_dois_labs, data_solicitacao, nome_professor, nome_disciplina)
 - **usuarios_disciplina** (id PK, nome, codigo, ativo)
-- **usuarios_usuario** (id PK, password, last_login, is_superuser, username, is_staff, date_joined, nome_completo, email, perfil, status, motivo_recusa, data_decisao, tema, coordenacao_ativa)
+- **usuarios_pedidodisciplina** (id PK, professor_id FK, disciplina_id FK, tipo, status, solicitado_em, decidido_em, decidido_por_id FK, motivo)
+- **usuarios_pedidorecuperacaosenha** (id PK, professor_id FK, status, solicitado_em, autorizado_em, autorizado_por_id FK, expira_em, token_hash, consumido_em)
+- **usuarios_usuario** (id PK, password, last_login, is_superuser, username, is_staff, date_joined, nome_completo, email, perfil, status, motivo_recusa, data_decisao, desativado_em, motivo_desativacao, tema, coordenacao_ativa)
 - **usuarios_usuario_groups** (id PK, usuario_id FK, group_id FK)
 - **usuarios_usuario_user_permissions** (id PK, usuario_id FK, permission_id FK)
-- **usuarios_vinculo** (id PK, usuario_id FK, disciplina_id FK, status, data_pedido, data_decisao)
+- **usuarios_vinculo** (id PK, usuario_id FK, disciplina_id FK, status, data_pedido, data_decisao, retirado_em)
 
 ## Dicionário físico e restrições
 
@@ -298,6 +307,38 @@ Tipos MySQL InnoDB em utf8mb4. Datas e horas de aula seguem America/Fortaleza. I
 | codigo | varchar(30) | não | único |
 | ativo | bool | não | padrão True |
 
+### usuarios_pedidodisciplina
+
+| Coluna | Tipo | Aceita NULL | Definições |
+|---|---|---|---|
+| id | bigint AUTO_INCREMENT | não | PK |
+| professor_id | bigint | não | FK usuarios_usuario · PROTECT · índice |
+| disciplina_id | bigint | não | FK usuarios_disciplina · PROTECT · índice |
+| tipo | varchar(10) | não | inclusao, retirada |
+| status | varchar(10) | não | padrão PedidoDisciplina.Status.PENDENTE · pendente, aprovado, recusado |
+| solicitado_em | datetime(6) | não | data de criação |
+| decidido_em | datetime(6) | sim | — |
+| decidido_por_id | bigint | sim | FK usuarios_usuario · PROTECT · índice |
+| motivo | longtext | não | — |
+
+- Índice usuarios_pe_status_fceefa_idx em status, tipo, -solicitado_em
+
+### usuarios_pedidorecuperacaosenha
+
+| Coluna | Tipo | Aceita NULL | Definições |
+|---|---|---|---|
+| id | bigint AUTO_INCREMENT | não | PK |
+| professor_id | bigint | não | FK usuarios_usuario · PROTECT · índice |
+| status | varchar(12) | não | padrão PedidoRecuperacaoSenha.Status.PENDENTE · pendente, autorizado, usado, recusado, expirado |
+| solicitado_em | datetime(6) | não | data de criação |
+| autorizado_em | datetime(6) | sim | — |
+| autorizado_por_id | bigint | sim | FK usuarios_usuario · PROTECT · índice |
+| expira_em | datetime(6) | sim | — |
+| token_hash | varchar(64) | não | — |
+| consumido_em | datetime(6) | sim | — |
+
+- Índice usuarios_pe_status_0ee808_idx em status, -solicitado_em
+
 ### usuarios_usuario
 
 | Coluna | Tipo | Aceita NULL | Definições |
@@ -315,6 +356,8 @@ Tipos MySQL InnoDB em utf8mb4. Datas e horas de aula seguem America/Fortaleza. I
 | status | varchar(12) | não | padrão Usuario.Status.PENDENTE · pendente, ativa, recusada, desativada |
 | motivo_recusa | longtext | não | — |
 | data_decisao | datetime(6) | sim | — |
+| desativado_em | datetime(6) | sim | — |
+| motivo_desativacao | longtext | não | — |
 | tema | varchar(6) | não | padrão 'claro' · claro, escuro |
 | coordenacao_ativa | integer | sim | único · gerado pelo MySQL |
 
@@ -348,8 +391,9 @@ Tipos MySQL InnoDB em utf8mb4. Datas e horas de aula seguem America/Fortaleza. I
 | id | bigint AUTO_INCREMENT | não | PK |
 | usuario_id | bigint | não | FK usuarios_usuario · PROTECT · índice |
 | disciplina_id | bigint | não | FK usuarios_disciplina · PROTECT · índice |
-| status | varchar(10) | não | padrão Vinculo.Status.PENDENTE · pendente, aprovado, recusado |
+| status | varchar(10) | não | padrão Vinculo.Status.PENDENTE · pendente, aprovado, recusado, retirado |
 | data_pedido | datetime(6) | não | data de criação |
 | data_decisao | datetime(6) | sim | — |
+| retirado_em | datetime(6) | sim | — |
 
 - vinculo_unico exige combinação única em usuario, disciplina
