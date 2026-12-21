@@ -11,7 +11,7 @@ from reservas.models import EventoReserva, Ocupacao, Reserva
 from reservas.test_avulsas import Cenario
 
 
-@override_settings(DEMONSTRACAO=True)
+@override_settings(DEMONSTRACAO=True, ROOT_URLCONF="verificacoes.urls_pb24")
 class FluxoPB25(Cenario, StaticLiveServerTestCase):
     host = "127.0.0.1"
 

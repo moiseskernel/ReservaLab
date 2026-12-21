@@ -1,6 +1,6 @@
 {% load static notificacoes_tags %}
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="{{ user.tema|default:'claro' }}" data-tema-url="/preferencias/tema/" data-tema-autenticado="{{ user.is_authenticated|yesno:'true,false' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

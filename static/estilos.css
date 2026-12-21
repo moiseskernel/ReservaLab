@@ -180,3 +180,11 @@ header{display:flex;justify-content:start;gap:14px;padding:14px 3vw;border-botto
 .lista-notificacoes{display:grid;gap:12px}
 .paginacao{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
 @media(max-width:580px){.painel-notificacoes{right:0;width:min(390px,calc(100vw - 24px))}.item-notificacao{flex-wrap:wrap}}
+.central-cabecalho{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.central-cabecalho p{margin:0}
+.abas-central{display:flex;gap:5px;overflow-x:auto;margin:24px 0 20px;padding:5px;border-bottom:1px solid var(--linha);scrollbar-width:thin}
+.abas-central a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border-radius:9px 9px 0 0;color:var(--suave);font-weight:620;text-decoration:none;white-space:nowrap}
+.abas-central a:hover,.abas-central a[aria-current]{color:var(--tinta);background:var(--menta)}
+.abas-central a[aria-current]{box-shadow:inset 0 -3px var(--tinta)}
+.conteudo-aba{min-width:0}
+@media(max-width:580px){.abas-central{margin-inline:-4px}.abas-central a{padding-inline:13px}.central-cabecalho>p{font-size:.9rem}}

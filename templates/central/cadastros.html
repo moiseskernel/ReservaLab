@@ -1,0 +1,15 @@
+{% extends "central/base.html" %}
+{% block conteudo_aba %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div><h2>Cadastros de professores</h2><p>Solicitações aguardando análise.</p></div>
+  <span class="selo">{{ pessoas|length }} pendente{{ pessoas|length|pluralize }}</span>
+</div>
+<div class="painel mt-5">
+  {% for pessoa in pessoas %}
+  <a class="linha" href="{% url 'analisar' pessoa.pk %}">
+    <span><b>{{ pessoa.nome_completo }}</b><small>{{ pessoa.email }} · Solicitado em {{ pessoa.date_joined|date:"d/m/Y H:i" }}</small></span>
+    <span class="link">Analisar <i data-lucide="chevron-right"></i></span>
+  </a>
+  {% empty %}<p>Nenhum cadastro aguardando análise.</p>{% endfor %}
+</div>
+{% endblock %}

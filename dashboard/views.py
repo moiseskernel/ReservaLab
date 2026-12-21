@@ -1,7 +1,9 @@
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
+from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from laboratorios.models import Laboratorio
 from reservas.models import Reserva
@@ -34,3 +36,15 @@ def inicio(request):
     else:
         contexto.update(futuras=futuras.count(), pendentes=pessoais.filter(status="pendente").count())
     return render(request, "inicio.html", contexto)
+
+
+@login_required
+@require_POST
+def preferencia_tema(request):
+    valor = request.POST.get("tema")
+    if valor not in {"claro", "escuro"}:
+        return HttpResponseBadRequest("Tema inválido.")
+    if request.user.tema != valor:
+        request.user.tema = valor
+        request.user.save(update_fields=["tema"])
+    return JsonResponse({"tema": valor})

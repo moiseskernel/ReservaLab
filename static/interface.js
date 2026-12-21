@@ -1,15 +1,28 @@
 const raiz = document.documentElement
-const botaoTema = document.querySelector('[data-tema]')
+const botaoTema = document.querySelector('button[data-tema]')
 function tema(valor) {
   raiz.dataset.tema = valor
   botaoTema.innerHTML = valor === 'escuro' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>'
   lucide.createIcons()
 }
 if (botaoTema) {
-  tema(sessionStorage.getItem('tema') || 'claro')
-  botaoTema.onclick = () => {
-    tema(raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro')
-    sessionStorage.setItem('tema', raiz.dataset.tema)
+  tema(raiz.dataset.tema || 'claro')
+  botaoTema.onclick = async () => {
+    const anterior = raiz.dataset.tema
+    const proximo = anterior === 'escuro' ? 'claro' : 'escuro'
+    tema(proximo)
+    if (raiz.dataset.temaAutenticado !== 'true') return
+    const csrf = document.querySelector('input[name="csrfmiddlewaretoken"]')?.value
+    try {
+      const resposta = await fetch(raiz.dataset.temaUrl, {
+        method: 'POST', credentials: 'same-origin',
+        headers: {'X-CSRFToken': csrf, 'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({tema: proximo}),
+      })
+      if (!resposta.ok) throw new Error('Não foi possível salvar a preferência.')
+    } catch {
+      tema(anterior)
+    }
   }
 }
 

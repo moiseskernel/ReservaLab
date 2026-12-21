@@ -90,7 +90,9 @@ def cadastro(request):
 @coordenacao
 def cadastros(request):
     pessoas = Usuario.objects.filter(perfil="professor", status="pendente").order_by("date_joined")
-    return render(request, "cadastros.html", {"pessoas": pessoas, "titulo": "Cadastros"})
+    return render(request, "central/cadastros.html", {
+        "pessoas": pessoas, "titulo": "Cadastros", "aba_ativa": "cadastros",
+    })
 
 
 @coordenacao
@@ -151,7 +153,15 @@ def disciplinas(request):
             form.add_error("codigo", "Código já utilizado.")
         else:
             messages.success(request, "Disciplina adicionada ao catálogo.")
-            return redirect("disciplinas")
-    return render(request, "disciplinas.html", {
+            return redirect("central_disciplinas")
+    return render(request, "central/disciplinas.html", {
         "form": form, "disciplinas": Disciplina.objects.filter(ativo=True), "titulo": "Disciplinas",
+        "aba_ativa": "disciplinas",
+    })
+
+
+@coordenacao
+def senhas(request):
+    return render(request, "central/senhas.html", {
+        "titulo": "Senhas", "aba_ativa": "senhas",
     })
