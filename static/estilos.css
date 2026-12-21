@@ -188,3 +188,10 @@ header{display:flex;justify-content:start;gap:14px;padding:14px 3vw;border-botto
 .abas-central a[aria-current]{box-shadow:inset 0 -3px var(--tinta)}
 .conteudo-aba{min-width:0}
 @media(max-width:580px){.abas-central{margin-inline:-4px}.abas-central a{padding-inline:13px}.central-cabecalho>p{font-size:.9rem}}
+.indicador-link{text-decoration:none;color:var(--texto)}
+.indicador-link:hover{border-color:var(--tinta);box-shadow:0 5px 18px #16653418}
+.indicador-link>p{margin:0}
+.grafico-utilizacao{position:relative;width:100%;height:260px;min-width:0}
+.filtros-utilizacao{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+@media(max-width:850px){.filtros-utilizacao{grid-template-columns:1fr 1fr}.filtros-utilizacao button{grid-column:1/-1}}
+@media(max-width:480px){.grafico-utilizacao{height:220px}}
