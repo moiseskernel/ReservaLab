@@ -25,7 +25,7 @@ Use uma data futura sem aula real. Os nomes Mike e José Neto são dados de demo
 
 ## Integração com a frente de Augusto
 
-O app de notificações e a estrutura compartilhada da central precisam estar disponíveis para integração. Eventos de reservas ficam em reservas_eventoreserva. Ao registrar o app e as rotas de Augusto, use o comando atualizar_reservas para entregar os pendentes. O contrato de notificacoes.servicos.criar_notificacao e as chaves de ocorrência estão em reservas/eventos.py. O serviço deverá deduplicar por destinatário e chave. Testar entrega, permissões e repetição no MySQL antes de integrar. A aba de reservas usa base.html até a entrega de central/base.html.
+O app da PB25 está registrado em config/settings.py e usa as rotas de /notificacoes/. Aplique notificacoes.0001_initial ao atualizar a instalação. Cada evento de reservas_eventoreserva chama `notificacoes.servicos.criar_notificacao` na transação da operação, com `referencia="solicitacao:<id>"` e `chave_ocorrencia="reserva:<id_do_evento>"`. A chave é única por destinatário. O comando atualizar_reservas processa eventos antigos sem duplicar avisos. O link de solicitação leva o professor a Minhas reservas e a coordenação à análise de reservas. A aba de reservas usa base.html até a entrega de central/base.html.
 
 | Recurso | Ponto de uso |
 |---|---|

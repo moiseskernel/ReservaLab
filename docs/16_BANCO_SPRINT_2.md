@@ -7,6 +7,8 @@ Documento gerado por `manage.py documentar_banco` a partir dos modelos instalado
 ```mermaid
 erDiagram
   laboratorios_laboratorio
+  notificacoes_notificacao
+  usuarios_usuario ||--o{ notificacoes_notificacao : destinatario
   reservas_bloqueio
   laboratorios_laboratorio ||--o{ reservas_bloqueio : laboratorio
   reservas_configuracao
@@ -57,6 +59,7 @@ erDiagram
 ## Modelo lógico
 
 - **laboratorios_laboratorio** (id PK, nome, codigo, capacidade, quantidade_computadores, localizacao, descricao, recursos, ativo, ativado_em, desativado_em)
+- **notificacoes_notificacao** (id PK, destinatario_id FK, evento, titulo, mensagem, referencia, chave_ocorrencia, criada_em, lida_em)
 - **reservas_bloqueio** (id PK, laboratorio_id FK, inicio, fim, justificativa, motivo_desbloqueio, liberado_em, ativo)
 - **reservas_configuracao** (id PK, max_blocos, max_periodicos, antecedencia_maxima_dias)
 - **reservas_contraproposta** (id PK, solicitacao_id FK, justificativa, criada_em, prazo, justificativa_resposta, respondida_em, status)
@@ -95,6 +98,23 @@ Tipos MySQL InnoDB em utf8mb4. Datas e horas de aula seguem America/Fortaleza. I
 | ativo | bool | não | padrão True |
 | ativado_em | datetime(6) | sim | — |
 | desativado_em | datetime(6) | sim | — |
+
+### notificacoes_notificacao
+
+| Coluna | Tipo | Aceita NULL | Definições |
+|---|---|---|---|
+| id | bigint AUTO_INCREMENT | não | PK |
+| destinatario_id | bigint | não | FK usuarios_usuario · PROTECT · índice |
+| evento | varchar(40) | não | — |
+| titulo | varchar(180) | não | — |
+| mensagem | longtext | não | — |
+| referencia | varchar(80) | não | — |
+| chave_ocorrencia | varchar(120) | não | — |
+| criada_em | datetime(6) | não | data de criação |
+| lida_em | datetime(6) | sim | — |
+
+- Índice notificacoe_destina_eac66f_idx em destinatario, lida_em, -criada_em
+- notificacao_destinatario_ocorrencia_unica exige combinação única em destinatario, chave_ocorrencia
 
 ### reservas_bloqueio
 

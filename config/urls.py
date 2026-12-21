@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 
 from dashboard.views import inicio
 from laboratorios import impacto, views as labs
@@ -8,6 +8,7 @@ from reservas.views import agenda
 from usuarios import views as contas
 
 urlpatterns = [
+    path("notificacoes/", include("notificacoes.urls")),
     path("reservas/periodica/", semanais.semanal, name="semanal"),
     path("reservas/<int:pk>/propor/", semanais.semanal, name="propor"),
     path("contrapropostas/<int:pk>/responder/", semanais.resposta, name="responder"),

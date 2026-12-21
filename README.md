@@ -60,7 +60,11 @@ Para encerrar, pressione Ctrl+C na janela do servidor iniciado por você. Se ini
 - Entre como coordenador, abra Cadastros, aprove a conta e uma disciplina, recuse a outra e confirme. A conta passa a entrar como professor. Somente vínculos aprovados com disciplinas ativas entram na consulta de disciplinas válidas. A recusa de uma conta exige motivo.
 - Em Disciplinas, adicione um código único. Em Laboratórios, crie um laboratório fictício, edite e desative. A desativação é lógica. Confira o impacto antes de confirmar o cancelamento das reservas futuras. Aguarde o término de aulas em andamento para desativar o laboratório.
 
-A carga também cria docente.demo, três disciplinas, três laboratórios, quatro bloqueios e doze reservas nos quatro próximos dias de segunda a sábado. Repetir demonstracao mantém as alterações e as datas. Após essas datas, filtre pela semana original. Ao abrir o início, a agenda ou as listas de reservas, o servidor expira pendências com mais de 20 minutos de atraso e conclui aprovações encerradas. Para atualizar manualmente, execute `manage.py atualizar_reservas` com o Python do projeto. A execução manual com runserver depende das consultas ou do comando de atualização. Os eventos ficam registrados até a integração com as notificações de Augusto.
+A carga também cria docente.demo, três disciplinas, três laboratórios, quatro bloqueios e doze reservas nos quatro próximos dias de segunda a sábado. Repetir demonstracao mantém as alterações e as datas. Após essas datas, filtre pela semana original. Ao abrir o início, a agenda ou as listas de reservas, o servidor expira pendências com mais de 20 minutos de atraso e conclui aprovações encerradas. Para atualizar manualmente, execute `manage.py atualizar_reservas` com o Python do projeto. A execução manual com runserver depende das consultas ou do comando de atualização.
+
+### Notificações da Sprint 2
+
+Ao atualizar uma instalação anterior à PB25, aplique a migração de notificações pelo instalador ou por `manage.py migrate` antes de abrir o servidor. Os novos avisos são gravados na mesma transação da reserva. O sino mostra os cinco avisos não lidos mais recentes. Em **Ver todas**, consulte a lista completa e marque um aviso como lido. Para entregar eventos anteriores à PB25, use `manage.py atualizar_reservas` ou aguarde o ciclo automático de Iniciar_ReservaLab.bat. Repetir a entrega preserva a leitura e não duplica o aviso.
 
 ## Reproduzir em uma pasta nova
 

@@ -1,24 +1,22 @@
-from django.apps import apps
 from django.db import transaction
 from django.utils import timezone
 
+from notificacoes import servicos
 from .models import EventoReserva
 
 
+@transaction.atomic
 def registrar(pedido, evento, mensagem, destinatario=None):
     registro = EventoReserva.objects.create(
         solicitacao=pedido, destinatario=destinatario or pedido.usuario,
         evento=evento, mensagem=mensagem,
     )
-    if apps.is_installed("notificacoes"):
-        entregar(registro)
+    entregar(registro)
 
 
 def entregar(registro):
     # A entrega e a mudança de estado são confirmadas na mesma transação.
-    from notificacoes.servicos import criar_notificacao
-
-    criar_notificacao(
+    servicos.criar_notificacao(
         destinatario=registro.destinatario, evento=registro.evento,
         titulo=f"Solicitação #{registro.solicitacao_id}", mensagem=registro.mensagem,
         referencia=f"solicitacao:{registro.solicitacao_id}",
@@ -29,8 +27,7 @@ def entregar(registro):
 
 
 def entregar_pendentes():
-    if not apps.is_installed("notificacoes"):
-        return 0
+    """Processa eventos salvos antes da instalação de notificações."""
     total = 0
     pendentes = EventoReserva.objects.filter(entregue_em=None)
     for codigo in list(pendentes.values_list("pk", flat=True)):

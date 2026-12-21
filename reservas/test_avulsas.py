@@ -198,9 +198,12 @@ class Telas(Cenario, TestCase):
         self.assertEqual(self.pedir(self.item(hora=9), autor=self.outro).estado, "Pendente")
         self.client.force_login(self.prof)
         historico = self.client.get("/reservas/minhas/?aba=historico")
-        for texto in ["Conselho", "Prova", "Parcialmente aprovado"]:
+        # O sino também exibe a decisão no cabeçalho de ambas as abas.
+        for texto in ["<p>Conselho</p>", "<p>Prova</p>", "Parcialmente aprovado"]:
             self.assertContains(historico, texto)
-        self.assertNotContains(self.client.get("/reservas/minhas/"), "Conselho")
+        atuais = self.client.get("/reservas/minhas/")
+        self.assertNotContains(atuais, "<p>Conselho</p>")
+        self.assertEqual(dict(atuais.context["grupos"])[pedido], [a])
 
     def test_filtros_preservam_dados_originais(self):
         pedido = self.pedir(self.item(), self.item(lab=1, hora=9))
@@ -216,9 +219,12 @@ class Telas(Cenario, TestCase):
         })
         self.assertContains(tela, b.nome_laboratorio)
         self.assertContains(tela, pedido.nome_disciplina)
-        self.assertContains(tela, "Sem equipamento")
+        self.assertContains(tela, "<p>Sem equipamento</p>")
+        self.assertEqual(tela.context["grupos"], [(pedido, [b])])
         self.assertNotContains(tela, "Disciplina atualizada")
-        self.assertNotContains(self.client.get("/reservas/minhas/?status=recusado"), "Sem equipamento")
+        atuais = self.client.get("/reservas/minhas/?status=recusado")
+        self.assertNotContains(atuais, "<p>Sem equipamento</p>")
+        self.assertFalse(atuais.context["grupos"])
 
     def test_limites_e_calendario(self):
         self.client.force_login(self.coord)

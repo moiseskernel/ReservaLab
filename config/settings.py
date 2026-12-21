@@ -19,7 +19,7 @@ TURNOS = {"manha": ("Manhã", 7, manha), "tarde": ("Tarde", manha, tarde),
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles",
-    "usuarios", "laboratorios", "reservas", "dashboard",
+    "usuarios", "laboratorios", "reservas", "dashboard", "notificacoes.apps.NotificacoesConfig",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
