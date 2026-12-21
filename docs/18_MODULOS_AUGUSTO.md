@@ -39,7 +39,7 @@ O módulo depende de ReportLab 4.4.10, já fixado em `requirements.txt`. Moisés
 - PB24/PB30: testes de páginas centrais e persistência de tema após novo login no Chromium.
 - PB27/PB28: testes Django de permissões, disciplina, perfil e uso concorrente do token de recuperação.
 - PB12/PB13: testes de consultas do painel e navegação responsiva em Chromium em desktop, tablet e celular nos dois temas.
-- PB29: `manage.py test relatorios --noinput`, cinco testes aprovados no MySQL isolado, cobrindo PDF pessoal, escopo, acesso geral, filtros, estados inválidos e autenticação.
+- PB29: cinco testes de dados e um teste de Chromium aprovados no MySQL isolado, cobrindo PDF pessoal, escopo, acesso geral, filtros, estados inválidos, autenticação, download e layouts nos três tamanhos e dois temas.
 - `manage.py check`, `makemigrations --check --dry-run`, build Tailwind e verificações sintáticas JavaScript foram aprovados em testes dos incrementos anteriores.
 
 O Chromium instalado localmente pelo Playwright foi utilizado nas verificações de interface desta máquina Linux CachyOS. Testes de contraste automatizados com ferramenta especializada e revisão independente por pessoa permanecem pendentes.
